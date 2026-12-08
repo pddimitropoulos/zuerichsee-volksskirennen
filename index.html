@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Anmeldung – Zürichsee-Fähre Volksskirennen 2027 – Skiclub Meilen</title>
+<style>
+/* Farben nach skiclub.ch (Navigation #27A2F2, Links #1446DC, Grün #4A970D) und Plakat 2027 (Navy / Rot).
+   Bewusst keine externen Schriften (Google Fonts o.ä.) – aus Datenschutzgründen. */
+:root{
+  --blue:#27A2F2; --blue-d:#1446DC; --navy:#142E6E; --sky:#A6D9F7; --bg:#EEF7FD;
+  --green:#4A970D; --green-d:#2F6207; --red:#D7141E; --yellow:#F6C800;
+  --ink:#1b2333; --muted:#5b6475; --line:#d3e1ec; --radius:12px;
+  --font:"Open Sans","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-h:"Roboto","Rubik","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.5;font-size:16px}
+a{color:var(--blue-d)}
+h1,h2,h3{font-family:var(--font-h);line-height:1.2;margin:0 0 .5em}
+h2{font-size:1.35rem;color:var(--navy);font-weight:800}
+h3{font-size:1.08rem;color:var(--navy);font-weight:700}
+button{font:inherit;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Header */
+.hdr{background:linear-gradient(135deg,var(--navy) 0%,var(--blue-d) 55%,var(--blue) 100%);color:#fff;position:relative;overflow:hidden}
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:var(--bg);clip-path:polygon(0 100%,0 60%,12% 20%,22% 55%,35% 10%,48% 60%,60% 25%,72% 65%,85% 15%,100% 55%,100% 100%)}
+.hdr-in{max-width:920px;margin:0 auto;padding:14px 18px 44px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.logo{background:#fff;border-radius:10px;padding:6px 8px;display:block;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.logo img{display:block;height:72px;width:auto}
+.ttl{flex:1 1 300px;min-width:0}
+.ttl .club{font-family:var(--font-h);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;opacity:.9}
+.ttl h1{font-size:clamp(1.35rem,3.6vw,2rem);font-weight:900;margin:.1em 0 .15em}
+.ttl h1 span{color:#ffd6d8}
+.ttl .when{font-size:.95rem;opacity:.95}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.langs{display:flex;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
+.langs button{background:none;border:0;color:#fff;font-weight:700;padding:5px 11px;border-radius:999px;font-size:.85rem}
+.langs button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+.btn-help{background:#fff;color:var(--navy);border:0;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.9rem;display:flex;gap:6px;align-items:center}
+.badge-date{position:absolute;right:18px;bottom:30px;background:var(--red);color:#fff;font-family:var(--font-h);font-weight:900;padding:6px 12px;transform:rotate(-4deg);box-shadow:0 3px 10px rgba(0,0,0,.25);font-size:.9rem;letter-spacing:.02em;z-index:1}
+@media (max-width:640px){.badge-date{display:none}.logo img{height:56px}}
+
+main{max-width:920px;margin:0 auto;padding:6px 14px 40px}
+.banner{border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.95rem;border-left:5px solid}
+.banner.demo{background:#fff8d6;border-color:var(--yellow)}
+.banner.late{background:#fde8e9;border-color:var(--red)}
+.banner.info{background:#e3f2fd;border-color:var(--blue)}
+
+/* Stepper */
+.steps{display:flex;gap:6px;margin:8px 0 14px;padding:0;list-style:none;counter-reset:s}
+.steps li{flex:1;text-align:center;font-size:.8rem;color:var(--muted);position:relative;padding-top:30px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--line);line-height:22px;font-weight:700;color:var(--muted)}
+.steps li.on{color:var(--navy);font-weight:700}
+.steps li.on::before{background:var(--blue-d);border-color:var(--blue-d);color:#fff}
+.steps li.done::before{content:"✓";background:var(--green);border-color:var(--green);color:#fff}
+
+.card{background:#fff;border-radius:var(--radius);box-shadow:0 1px 3px rgba(20,46,110,.08),0 4px 18px rgba(20,46,110,.06);padding:18px;margin:0 0 16px;border-top:4px solid var(--blue)}
+.card.lead{border-top-color:var(--navy)}
+.card.team{border-top-color:var(--green)}
+.card .sub{color:var(--muted);margin:-.2em 0 1em;font-size:.95rem}
+
+/* Mode choice */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:18px;transition:.15s;color:inherit}
+.mode:hover,.mode:focus-visible{border-color:var(--blue-d);box-shadow:0 6px 20px rgba(20,70,220,.15);transform:translateY(-1px)}
+.mode svg{width:44px;height:44px;background:var(--navy);color:#fff;border-radius:50%;padding:9px}
+.mode b{font-family:var(--font-h);font-size:1.15rem;color:var(--navy)}
+.mode span{color:var(--muted);font-size:.93rem}
+
+/* Forms */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px}
+.fld{display:flex;flex-direction:column;gap:3px;margin:0;border:0;padding:0;min-width:0}
+.lbl{font-size:.85rem;font-weight:700;color:var(--navy)}
+.req{color:var(--red)}
+.opt{font-weight:400;color:var(--muted);font-style:normal}
+input[type=text],input[type=email],input[type=tel],select{font:inherit;padding:9px 11px;border:1.5px solid #c2d3e1;border-radius:8px;background:#fff;width:100%;color:var(--ink)}
+input:focus,select:focus{outline:3px solid rgba(39,162,242,.35);border-color:var(--blue-d)}
+.invalid input,input.invalid,select.invalid{border-color:var(--red);background:#fff7f7}
+.err{color:var(--red);font-size:.8rem;min-height:0}
+.err:empty{display:none}
+small.hint{color:var(--muted);font-size:.78rem}
+.seg{display:flex;gap:6px}
+.seg label{flex:1}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:9px 6px;border:1.5px solid #c2d3e1;border-radius:8px;font-size:.92rem;background:#fff}
+.seg input:checked+span{background:var(--blue-d);border-color:var(--blue-d);color:#fff;font-weight:700}
+.seg input:focus-visible+span{outline:3px solid rgba(39,162,242,.45)}
+.invalid .seg span{border-color:var(--red)}
+.catline{margin-top:10px}
+.cat{display:inline-flex;gap:6px;align-items:center;background:#e9f4df;color:var(--green-d);border-radius:999px;padding:4px 12px;font-size:.88rem;font-weight:600}
+.cat.pending{background:#eef2f6;color:var(--muted);font-weight:400}
+.cat b{background:var(--green);color:#fff;border-radius:999px;padding:0 8px;font-size:.8rem}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:.95rem}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--blue-d)}
+.row-inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row-inline select{width:auto;min-width:200px}
+
+.runner{border:1.5px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:#fbfdff}
+.runner-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:8px;gap:4px 8px}
+.runner-h b{color:var(--navy);font-family:var(--font-h)}
+.leadmark{border:1.5px dashed var(--navy);border-radius:10px;padding:10px 12px;margin:10px 0;background:#f1f5fd;font-size:.93rem}
+.lnk{background:none;border:0;color:var(--blue-d);text-decoration:underline;padding:0;font-size:.82rem}
+.btn{border:0;border-radius:999px;padding:10px 20px;font-weight:700;font-size:.97rem;display:inline-flex;align-items:center;gap:8px}
+.btn-p{background:var(--blue-d);color:#fff}
+.btn-p:hover{background:#0f37b0}
+.btn-s{background:#fff;color:var(--blue-d);border:2px solid var(--blue-d)}
+.btn-g{background:var(--green);color:#fff}
+.btn-g:hover{background:var(--green-d)}
+.btn-d{background:none;color:var(--red);border:1.5px solid #f0b8bb;padding:5px 12px;font-size:.82rem}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+.team-h{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.team-h .fld{flex:1 1 240px}
+
+.status{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.92rem}
+.status p{margin:.2em 0}
+.status .cnt{display:flex;gap:6px;flex-wrap:wrap;margin:.2em 0 .4em}
+.status .cnt span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:.8rem}
+.st-ok{background:#ecf6e3;border:1px solid #bfe0a3}
+.st-info{background:#e8f3fd;border:1px solid #b7dbf7}
+.st-err{background:#fdecec;border:1px solid #f3b9bc}
+.m-ok::before{content:"✓ ";color:var(--green);font-weight:700}
+.m-info::before{content:"ℹ ";color:var(--blue-d);font-weight:700}
+.m-tip::before{content:"💡 "}
+.m-err::before{content:"✗ ";color:var(--red);font-weight:700}
+.rules{background:#f4f8fc;border-radius:10px;padding:10px 14px;font-size:.9rem;margin-bottom:6px}
+.rules ul{margin:.3em 0;padding-left:1.2em}
+.errsum{background:var(--red);color:#fff;border-radius:10px;padding:10px 14px;margin:0 0 12px;font-weight:600}
+.errsum:empty{display:none}
+
+/* Review */
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1f6fb;color:var(--navy);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+td.num,th.num{text-align:right;white-space:nowrap}
+tfoot td{font-weight:800;border-bottom:0;font-size:1rem;color:var(--navy)}
+.tblwrap{overflow-x:auto}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:3px 14px;font-size:.95rem}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.box{border-radius:10px;padding:12px 14px;margin:12px 0;font-size:.93rem}
+.box h3{margin-bottom:.3em}
+.box.warn{background:#fff6e0;border:1px solid #f3d999}
+.box.cancel{background:#f4f8fc;border:1px solid var(--line)}
+.box ul{margin:.3em 0;padding-left:1.2em}
+.done-ico{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:2rem;margin-bottom:10px}
+pre.demo{background:#0f172a;color:#d7e3ff;padding:12px;border-radius:8px;overflow:auto;font-size:.78rem;max-height:340px}
+
+/* Dialog */
+dialog{border:0;border-radius:14px;padding:0;max-width:760px;width:calc(100% - 24px);max-height:88vh;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,25,60,.55)}
+.dlg-h{position:sticky;top:0;background:var(--navy);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:1}
+.dlg-h h2{color:#fff;margin:0;font-size:1.15rem}
+.dlg-h button{background:#fff;color:var(--navy);border:0;border-radius:999px;padding:5px 14px;font-weight:700}
+.dlg-b{padding:14px 18px 20px;font-size:.94rem}
+.dlg-b details{border-bottom:1px solid var(--line);padding:6px 0}
+.dlg-b summary{font-weight:700;color:var(--navy);cursor:pointer;padding:4px 0;font-family:var(--font-h)}
+.dlg-b details>div{padding:4px 2px 8px}
+.dlg-b table{font-size:.86rem}
+
+footer{max-width:920px;margin:0 auto;padding:0 18px 30px;color:var(--muted);font-size:.83rem;text-align:center}
+footer a{color:var(--muted)}
+
+@media print{
+  .hdr .tools,.steps,.actions,.no-print,footer,.banner.demo{display:none!important}
+  .hdr{background:#fff;color:#000}.hdr::after,.badge-date{display:none}
+  body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}
+  .print-only{display:block!important}
+}
+.print-only{display:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+
+<script>
+"use strict";
+/* =====================================================================
+   KONFIGURATION – hier anpassen
+   ===================================================================== */
+const CONFIG = {
+  // URL der Google-Apps-Script-Web-App (siehe ANLEITUNG.md). Leer = Testmodus, es wird nichts gesendet.
+  endpoint: "",
+  raceStart: "2027-01-17T10:00:00+01:00",
+  deadline:  "2027-01-14T23:59:59+01:00",   // Anmeldeschluss (danach Nachmeldung mit Zuschlag)
+  closeAt:   "2027-01-17T07:45:00+01:00",   // ab hier keine Online-Anmeldung mehr
+  cancelBy:  "2027-01-16T12:00:00+01:00",   // Abmeldung bis (in den Abmeldebedingungen angezeigt)
+  deleteContactsBy: "2027-03-31",           // Löschung E-Mail/Telefon (Datenschutzhinweis)
+  // Jahrgangsgrenzen (jeweils ältester Jahrgang der Kategorie)
+  years: { u10: 2017, u12: 2015, u14: 2013, u16: 2011 },
+  yearMin: 1920, yearMax: 2024,
+  feeAdult: 25, feeChild: 15, feeLate: 5, bibFee: 30,
+  teamMin: 3, teamMax: 5, maxTeams: 10, maxRunnersPerTeamInput: 12,
+  idPrefix: "ZSR27",
+  links: {
+    race: "https://www.skiclub.ch/zuerichseefaehre_volksskirennen",
+    club: "https://www.skiclub.ch",
+    contact: "https://www.skiclub.ch/kontakt",
+    imprint: "https://www.skiclub.ch/impressum",
+    clubPrivacy: "https://www.skiclub.ch/datenschutz"
+  },
+  sanitaet: "055 414 60 84"
+};
+const LOGO = "data:image/jpeg;base64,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";
+
+/* =====================================================================
+   KATEGORIEN (gemäss Ausschreibung 2027)
+   ===================================================================== */
+const CATS = [
+  {nr:1, code:"MU10",  sex:"F", grp:"JUG",  k:"u10"},
+  {nr:2, code:"MU12",  sex:"F", grp:"JUG",  k:"u12"},
+  {nr:3, code:"MU14",  sex:"F", grp:"JUG",  k:"u14"},
+  {nr:4, code:"MU16",  sex:"F", grp:"JUG",  k:"u16"},
+  {nr:5, code:"Damen", sex:"F", grp:"FRAU", k:"adult"},
+  {nr:6, code:"KU10",  sex:"M", grp:"JUG",  k:"u10"},
+  {nr:7, code:"KU12",  sex:"M", grp:"JUG",  k:"u12"},
+  {nr:8, code:"KU14",  sex:"M", grp:"JUG",  k:"u14"},
+  {nr:9, code:"KU16",  sex:"M", grp:"JUG",  k:"u16"},
+  {nr:10,code:"Herren",sex:"M", grp:"MAN",  k:"adult"}
+];
+const GROUPS = ["JUG","FRAU","MAN"];
+function catOf(sex, year){
+  if (!sex || !/^\d{4}$/.test(String(year))) return null;
+  const y = +year, Y = CONFIG.years;
+  if (y < CONFIG.yearMin || y > CONFIG.yearMax) return null;
+  const k = y >= Y.u10 ? "u10" : y >= Y.u12 ? "u12" : y >= Y.u14 ? "u14" : y >= Y.u16 ? "u16" : "adult";
+  return CATS.find(c => c.sex === sex && c.k === k) || null;
+}
+function rangeOf(k){
+  const Y = CONFIG.years;
+  if (k === "u10") return t("rYoung", {y: Y.u10});
+  if (k === "u12") return Y.u12 + "–" + (Y.u10 - 1);
+  if (k === "u14") return Y.u14 + "–" + (Y.u12 - 1);
+  if (k === "u16") return Y.u16 + "–" + (Y.u14 - 1);
+  return t("rOld", {y: Y.u16 - 1});
+}
+const isAdult = c => c && c.k === "adult";
+
+/* =====================================================================
+   ÜBERSETZUNGEN
+   ===================================================================== */
+const I18N = {
+de:{
+  appTitle:"Online-Anmeldung", clubName:"Skiclub Meilen",
+  raceWhen:"Sonntag, 17. Januar 2027, 10.00 Uhr · Hoch-Ybrig, Grotzen-Piste",
+  dateBadge:"SO 17. JANUAR 2027",
+  help:"Hilfe", privacy:"Datenschutz", close:"Schliessen", imprint:"Impressum",
+  steps:["Art","Angaben","Prüfen","Fertig"],
+  deadlineInfo:"Anmeldeschluss: {d}",
+  demoBanner:"<b>Testmodus:</b> Es ist kein Server eingerichtet – Anmeldungen werden nicht gesendet.",
+  lateBanner:"<b>Der Anmeldeschluss ist vorbei.</b> Nachmeldungen sind noch möglich: Zuschlag CHF {f}.– pro Fahrer/in, Einreihung am Schluss der Startliste.",
+  closedBanner:"<b>Die Online-Anmeldung ist geschlossen.</b> Bitte wenden Sie sich direkt an den Skiclub Meilen.",
+  chooseTitle:"Wie möchten Sie sich anmelden?",
+  chooseSub:"Alle Fahrer/innen werden in ihrer Kategorie einzeln gewertet. Teams erhalten zusätzlich eine Teamwertung.",
+  modeSingle:"Einzelanmeldung", modeSingleDesc:"Eine Person meldet sich als Einzelfahrer/in an. Die Kategorie wird automatisch bestimmt.",
+  modeTeam:"Teamanmeldung", modeTeamDesc:"Als Teamleiter/in melden Sie ein oder mehrere Teams mit je 3–5 Fahrer/innen an – ob Sie selbst mitfahren oder nicht.",
+  first:"Vorname", last:"Nachname", sex:"Geschlecht", sex_F:"weiblich", sex_M:"männlich",
+  year:"Jahrgang", email:"E-Mail", phone:"Telefon", club:"Verein", optional:"optional",
+  yearHint:"z.B. 2014", emailHint:"Bei Kindern: E-Mail eines Elternteils", phoneHintLeader:"Für Rückfragen am Renntag",
+  catLbl:"Kategorie", catPending:"Kategorie wird nach Eingabe von Geschlecht und Jahrgang bestimmt",
+  singleTitle:"Angaben Fahrer/in", singleSub:"An die angegebene E-Mail-Adresse wird die Bestätigung gesendet.",
+  leaderTitle:"Teamleiter/in", leaderSub:"Ihre Angaben als Kontaktperson – auch wenn Sie selbst nicht fahren. Telefon ist obligatorisch. Sie erhalten die Bestätigung.",
+  leaderRuns:"Ich fahre selbst mit", leaderRunsIn:"in Team:", chooseTeam:"– Team wählen –",
+  leaderNotRuns:"Fahren Sie nicht mit, fallen für Sie keine Kosten an.",
+  leaderInTeam:"Teamleiter/in fährt in diesem Team mit:",
+  teamsTitle:"Teams", teamN:"Team {n}", teamName:"Teamname", teamNameHint:"Name des Teams, z.B. «SC Meilen Kids»",
+  addRunner:"+ Fahrer/in hinzufügen", addTeam:"+ Weiteres Team anmelden", removeTeam:"Team entfernen", remove:"Entfernen",
+  runnerN:"Fahrer/in {n}", useLeaderEmail:"E-Mail der Teamleitung übernehmen",
+  members:"{n} Fahrer/innen",
+  teamTooSmall:"Zu wenige Fahrer/innen ({n}). Ein Team braucht mindestens 3 – Teams mit weniger als 3 werden nicht bewertet. Fügen Sie {m} weitere hinzu oder melden Sie die Personen einzeln an.",
+  teamTooBig:"Zu viele Fahrer/innen ({n}). Ein Team hat höchstens 5 – Teams mit 6 oder mehr werden gesplittet. Bitte teilen Sie das Team auf.",
+  splitBtn:"Automatisch in {k} Teams aufteilen",
+  teamCatOk:"Wertung in der Teamkategorie <b>{cat}</b> und in der allgemeinen Team-Rangliste.",
+  teamMixed:"Kategorienübergreifendes Team: zugelassen, aber keine 3 Fahrer/innen derselben Teamkategorie – Wertung nur in der allgemeinen Team-Rangliste.",
+  teamTipNear:"Tipp: Mit einer weiteren Person der Teamkategorie {cat} würde das Team zusätzlich in dieser Kategorie gewertet.",
+  teamIncomplete:"Die Teamwertung wird vollständig berechnet, sobald Geschlecht und Jahrgang aller Mitglieder erfasst sind.",
+  grp_JUG:"Jugend (JUG)", grp_FRAU:"Frauen (FRAU)", grp_MAN:"Männer (MAN)",
+  teamRulesTitle:"Regeln für Teams",
+  teamRules:["Ein Team besteht aus 3 bis 5 Fahrer/innen; jede Person startet in genau einem Team.","Teamkategorien: JUG (Kat. 1–4, 6–9), FRAU (Kat. 5), MAN (Kat. 10).","Gemischte Teams sind erlaubt; mit mind. 3 Fahrer/innen einer Teamkategorie werden sie in diese einbezogen.","Gewertet wird die Gesamtzeit der 3 schnellsten Fahrer/innen. Alle Teams erscheinen zudem in einer allgemeinen Rangliste.","Teams mit weniger als 3 Fahrer/innen werden nicht bewertet, Teams mit 6 oder mehr werden gesplittet."],
+  e_req:"Pflichtfeld", e_name:"Bitte einen gültigen Namen eingeben", e_year:"Jahrgang zwischen {a} und {b} angeben",
+  e_email:"Ungültige E-Mail-Adresse", e_phone:"Ungültige Telefonnummer", e_teamname_dup:"Dieser Teamname ist bereits verwendet",
+  e_dup_runner:"Diese Person ist bereits erfasst – jede/r startet in genau einem Team.", e_leaderTeam:"Bitte Team wählen",
+  e_fix:"Bitte korrigieren Sie die rot markierten Angaben.", e_consent:"Bitte bestätigen Sie beide Punkte.",
+  e_maxTeams:"Maximal {n} Teams pro Anmeldung.",
+  back:"Zurück", next:"Weiter zur Übersicht", edit:"Angaben ändern",
+  reviewTitle:"Bitte prüfen Sie Ihre Anmeldung", contactTitle:"Kontaktperson", applicant:"Angemeldet von",
+  runnersTitle:"Fahrer/innen", colName:"Name", colYear:"Jg.", colCat:"Kategorie", colTeam:"Team", colFee:"CHF",
+  teamsOverview:"Teamwertung", noTeam:"–", runsYes:"fährt mit", runsNo:"fährt nicht mit",
+  costsTitle:"Kosten", lnAdult:"Erwachsene (Kat. 5/10)", lnChild:"Kinder/Jugendliche (Kat. 1–4/6–9)", lnLate:"Nachmeldezuschlag",
+  total:"Total Startgeld",
+  payInfo:"Das Startgeld wird bei der Übernahme der Startnummern bezahlt (07.45–08.45 Uhr, Talstation) – <b>nur BAR oder TWINT</b>. Keine Vorauszahlung. Nicht zurückgegebene Startnummern werden mit CHF {b}.– belastet.",
+  cancelTitle:"Abmeldung und Absage",
+  cancel:["Abmeldungen bitte so früh wie möglich, spätestens bis {d}, per Antwort auf die Bestätigungs-E-Mail.","Da das Startgeld erst am Renntag bezahlt wird, entstehen bei einer Abmeldung keine Kosten.","Muss das Rennen abgesagt werden, informiert der Skiclub am Samstag ab 16.00 Uhr auf www.skiclub.ch und per E-Mail. Es ist kein Startgeld geschuldet."],
+  importantTitle:"Wichtig",
+  important:["Rennanzug verboten – gefahren wird mit Jacke oder Pullover (Volksskirennen).","Die Versicherung ist Sache der Teilnehmenden. Der Veranstalter lehnt jede Haftung gegenüber Teilnehmenden und Dritten ab.","Die Anmeldung ist nur gültig, wenn Sie eine Bestätigung per E-Mail erhalten."],
+  consentTerms:"Ich habe die Ausschreibung, die Kosten sowie die Abmeldebedingungen gelesen und akzeptiere sie inklusive Haftungsausschluss.",
+  consentPrivacy:"Ich habe die {link} gelesen. Ich bin berechtigt, die Daten aller hier angemeldeten Personen zu übermitteln (bei Minderjährigen als erziehungsberechtigte Person oder mit deren Einverständnis), und habe sie darüber informiert.",
+  privacyLink:"Datenschutzhinweise",
+  submit:"Verbindlich anmelden", submitting:"Wird übermittelt …",
+  submitErr:"Die Übermittlung ist fehlgeschlagen. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut (es entsteht keine Doppelanmeldung).",
+  srvErr_closed:"Die Online-Anmeldung ist inzwischen geschlossen.",
+  srvErr_invalid:"Die Anmeldung wurde vom Server abgelehnt (ungültige Angaben). Bitte prüfen Sie die Daten.",
+  doneTitle:"Vielen Dank – Ihre Anmeldung ist eingegangen!",
+  doneText:"Referenz: <b>{id}</b><br>In Kürze erhalten Sie eine Bestätigung an <b>{email}</b>.",
+  doneWarn:"<b>Achtung:</b> Die Anmeldung ist nur gültig, wenn Sie diese Bestätigungs-E-Mail erhalten. Prüfen Sie auch den Spam-Ordner. Ohne Bestätigung innert 24 Stunden melden Sie sich bitte beim Skiclub Meilen.",
+  demoDone:"Testmodus – folgende Daten würden an den Server gesendet:",
+  print:"Zusammenfassung drucken", newApp:"Neue Anmeldung",
+  footerPrivacy:"Keine Cookies, kein Tracking, keine externen Schriften. Ihre Angaben sehen ausschliesslich die Organisatoren.",
+  rYoung:"{y} und jünger", rOld:"{y} und älter",
+  cat_MU10:"Mädchen U10", cat_MU12:"Mädchen U12", cat_MU14:"Mädchen U14", cat_MU16:"Mädchen U16", cat_Damen:"Damen",
+  cat_KU10:"Knaben U10", cat_KU12:"Knaben U12", cat_KU14:"Knaben U14", cat_KU16:"Knaben U16", cat_Herren:"Herren",
+  kat:"Kat.", helpTitle:"Hilfe & Ausschreibung", privacyTitle:"Datenschutzhinweise",
+  thNr:"Nr.", thCode:"Kategorie", thYears:"Jahrgänge", thTeam:"Teamkat."
+},
+fr:{
+  appTitle:"Inscription en ligne", clubName:"Skiclub Meilen",
+  raceWhen:"Dimanche 17 janvier 2027, 10h00 · Hoch-Ybrig, piste Grotzen",
+  dateBadge:"DI 17 JANVIER 2027",
+  help:"Aide", privacy:"Protection des données", close:"Fermer", imprint:"Mentions légales",
+  steps:["Type","Données","Vérifier","Terminé"],
+  deadlineInfo:"Clôture des inscriptions : {d}",
+  demoBanner:"<b>Mode test :</b> aucun serveur n'est configuré – les inscriptions ne sont pas envoyées.",
+  lateBanner:"<b>Le délai d'inscription est passé.</b> Les inscriptions tardives sont encore possibles : supplément de CHF {f}.– par coureur, placement en fin de liste de départ.",
+  closedBanner:"<b>L'inscription en ligne est fermée.</b> Veuillez contacter directement le Skiclub Meilen.",
+  chooseTitle:"Comment souhaitez-vous vous inscrire ?",
+  chooseSub:"Tous les coureurs sont classés individuellement dans leur catégorie. Les équipes obtiennent en plus un classement par équipe.",
+  modeSingle:"Inscription individuelle", modeSingleDesc:"Une personne s'inscrit comme coureur individuel. La catégorie est déterminée automatiquement.",
+  modeTeam:"Inscription d'équipe", modeTeamDesc:"En tant que chef·fe d'équipe, vous inscrivez une ou plusieurs équipes de 3 à 5 coureurs – que vous skiiez vous-même ou non.",
+  first:"Prénom", last:"Nom", sex:"Sexe", sex_F:"féminin", sex_M:"masculin",
+  year:"Année de naissance", email:"E-mail", phone:"Téléphone", club:"Club", optional:"facultatif",
+  yearHint:"p.ex. 2014", emailHint:"Pour les enfants : e-mail d'un parent", phoneHintLeader:"Pour les questions le jour de la course",
+  catLbl:"Catégorie", catPending:"La catégorie est déterminée après saisie du sexe et de l'année de naissance",
+  singleTitle:"Données du coureur / de la coureuse", singleSub:"La confirmation est envoyée à l'adresse e-mail indiquée.",
+  leaderTitle:"Chef·fe d'équipe", leaderSub:"Vos coordonnées en tant que personne de contact – même si vous ne skiez pas. Le téléphone est obligatoire. Vous recevez la confirmation.",
+  leaderRuns:"Je participe moi-même", leaderRunsIn:"dans l'équipe :", chooseTeam:"– choisir l'équipe –",
+  leaderNotRuns:"Si vous ne participez pas, aucun frais ne vous est facturé.",
+  leaderInTeam:"Le/la chef·fe d'équipe participe dans cette équipe :",
+  teamsTitle:"Équipes", teamN:"Équipe {n}", teamName:"Nom de l'équipe", teamNameHint:"Nom de l'équipe, p.ex. « SC Meilen Kids »",
+  addRunner:"+ Ajouter un coureur", addTeam:"+ Inscrire une autre équipe", removeTeam:"Supprimer l'équipe", remove:"Supprimer",
+  runnerN:"Coureur {n}", useLeaderEmail:"Reprendre l'e-mail du/de la chef·fe d'équipe",
+  members:"{n} coureurs",
+  teamTooSmall:"Trop peu de coureurs ({n}). Une équipe compte au moins 3 coureurs – les équipes de moins de 3 ne sont pas classées. Ajoutez-en {m} ou inscrivez ces personnes individuellement.",
+  teamTooBig:"Trop de coureurs ({n}). Une équipe compte au maximum 5 coureurs – les équipes de 6 ou plus sont scindées. Veuillez diviser l'équipe.",
+  splitBtn:"Répartir automatiquement en {k} équipes",
+  teamCatOk:"Classement dans la catégorie d'équipe <b>{cat}</b> et au classement général des équipes.",
+  teamMixed:"Équipe mixte : autorisée, mais sans 3 coureurs d'une même catégorie d'équipe – classement uniquement au classement général des équipes.",
+  teamTipNear:"Astuce : avec une personne de plus de la catégorie {cat}, l'équipe serait aussi classée dans cette catégorie.",
+  teamIncomplete:"Le classement d'équipe sera calculé dès que le sexe et l'année de naissance de tous les membres seront saisis.",
+  grp_JUG:"Jeunesse (JUG)", grp_FRAU:"Femmes (FRAU)", grp_MAN:"Hommes (MAN)",
+  teamRulesTitle:"Règles pour les équipes",
+  teamRules:["Une équipe compte de 3 à 5 coureurs ; chaque personne court dans une seule équipe.","Catégories d'équipe : JUG (cat. 1–4, 6–9), FRAU (cat. 5), MAN (cat. 10).","Les équipes mixtes sont autorisées ; avec au moins 3 coureurs d'une catégorie d'équipe, elles y sont classées.","Le classement se base sur le temps total des 3 coureurs les plus rapides. Toutes les équipes figurent aussi dans un classement général.","Les équipes de moins de 3 coureurs ne sont pas classées, celles de 6 ou plus sont scindées."],
+  e_req:"Champ obligatoire", e_name:"Veuillez saisir un nom valide", e_year:"Année entre {a} et {b}",
+  e_email:"Adresse e-mail invalide", e_phone:"Numéro de téléphone invalide", e_teamname_dup:"Ce nom d'équipe est déjà utilisé",
+  e_dup_runner:"Cette personne est déjà saisie – chaque coureur court dans une seule équipe.", e_leaderTeam:"Veuillez choisir l'équipe",
+  e_fix:"Veuillez corriger les champs marqués en rouge.", e_consent:"Veuillez confirmer les deux points.",
+  e_maxTeams:"Au maximum {n} équipes par inscription.",
+  back:"Retour", next:"Continuer vers le récapitulatif", edit:"Modifier les données",
+  reviewTitle:"Veuillez vérifier votre inscription", contactTitle:"Personne de contact", applicant:"Inscrit par",
+  runnersTitle:"Coureurs", colName:"Nom", colYear:"Année", colCat:"Catégorie", colTeam:"Équipe", colFee:"CHF",
+  teamsOverview:"Classement d'équipe", noTeam:"–", runsYes:"participe", runsNo:"ne participe pas",
+  costsTitle:"Coûts", lnAdult:"Adultes (cat. 5/10)", lnChild:"Enfants/jeunes (cat. 1–4/6–9)", lnLate:"Supplément d'inscription tardive",
+  total:"Total finance d'inscription",
+  payInfo:"La finance d'inscription se paie lors de la remise des dossards (07h45–08h45, station inférieure) – <b>uniquement en ESPÈCES ou TWINT</b>. Pas de paiement anticipé. Les dossards non rendus sont facturés CHF {b}.–.",
+  cancelTitle:"Désinscription et annulation",
+  cancel:["Merci de vous désinscrire le plus tôt possible, au plus tard le {d}, en répondant à l'e-mail de confirmation.","La finance d'inscription n'étant payée que le jour de la course, une désinscription n'entraîne aucun frais.","Si la course doit être annulée, le Skiclub informe le samedi dès 16h00 sur www.skiclub.ch et par e-mail. Aucune finance n'est alors due."],
+  importantTitle:"Important",
+  important:["Combinaison de course interdite – on skie en veste ou en pull (course populaire).","L'assurance est l'affaire des participants. L'organisateur décline toute responsabilité envers les participants et les tiers.","L'inscription n'est valable que si vous recevez une confirmation par e-mail."],
+  consentTerms:"J'ai lu et j'accepte le règlement, les coûts et les conditions de désinscription, y compris l'exclusion de responsabilité.",
+  consentPrivacy:"J'ai lu {link}. Je suis autorisé·e à transmettre les données de toutes les personnes inscrites ici (pour les mineurs en tant que représentant légal ou avec son accord) et je les en ai informées.",
+  privacyLink:"la déclaration de protection des données",
+  submit:"S'inscrire définitivement", submitting:"Envoi en cours …",
+  submitErr:"L'envoi a échoué. Veuillez vérifier votre connexion Internet et réessayer (pas de double inscription).",
+  srvErr_closed:"L'inscription en ligne est désormais fermée.",
+  srvErr_invalid:"L'inscription a été refusée par le serveur (données non valides). Veuillez vérifier les données.",
+  doneTitle:"Merci – votre inscription a bien été reçue !",
+  doneText:"Référence : <b>{id}</b><br>Vous recevrez sous peu une confirmation à <b>{email}</b>.",
+  doneWarn:"<b>Attention :</b> l'inscription n'est valable que si vous recevez cet e-mail de confirmation. Vérifiez aussi vos spams. Sans confirmation dans les 24 heures, veuillez contacter le Skiclub Meilen.",
+  demoDone:"Mode test – les données suivantes seraient envoyées au serveur :",
+  print:"Imprimer le récapitulatif", newApp:"Nouvelle inscription",
+  footerPrivacy:"Pas de cookies, pas de suivi, pas de polices externes. Seuls les organisateurs voient vos données.",
+  rYoung:"{y} et plus jeunes", rOld:"{y} et plus âgés",
+  cat_MU10:"Filles U10", cat_MU12:"Filles U12", cat_MU14:"Filles U14", cat_MU16:"Filles U16", cat_Damen:"Dames",
+  cat_KU10:"Garçons U10", cat_KU12:"Garçons U12", cat_KU14:"Garçons U14", cat_KU16:"Garçons U16", cat_Herren:"Hommes",
+  kat:"Cat.", helpTitle:"Aide & règlement", privacyTitle:"Déclaration de protection des données",
+  thNr:"N°", thCode:"Catégorie", thYears:"Années", thTeam:"Cat. équipe"
+},
+it:{
+  appTitle:"Iscrizione online", clubName:"Skiclub Meilen",
+  raceWhen:"Domenica 17 gennaio 2027, ore 10.00 · Hoch-Ybrig, pista Grotzen",
+  dateBadge:"DO 17 GENNAIO 2027",
+  help:"Aiuto", privacy:"Protezione dei dati", close:"Chiudi", imprint:"Note legali",
+  steps:["Tipo","Dati","Verifica","Fatto"],
+  deadlineInfo:"Termine d'iscrizione: {d}",
+  demoBanner:"<b>Modalità test:</b> nessun server configurato – le iscrizioni non vengono inviate.",
+  lateBanner:"<b>Il termine d'iscrizione è scaduto.</b> Le iscrizioni tardive sono ancora possibili: supplemento di CHF {f}.– per sciatore, posizione in fondo alla lista di partenza.",
+  closedBanner:"<b>L'iscrizione online è chiusa.</b> Si prega di contattare direttamente lo Skiclub Meilen.",
+  chooseTitle:"Come desidera iscriversi?",
+  chooseSub:"Tutti gli sciatori vengono classificati individualmente nella propria categoria. Le squadre ottengono in più una classifica a squadre.",
+  modeSingle:"Iscrizione individuale", modeSingleDesc:"Una persona si iscrive come sciatore individuale. La categoria viene determinata automaticamente.",
+  modeTeam:"Iscrizione di squadra", modeTeamDesc:"Come capo squadra iscrive una o più squadre di 3–5 sciatori – che partecipi anche lei o no.",
+  first:"Nome", last:"Cognome", sex:"Sesso", sex_F:"femminile", sex_M:"maschile",
+  year:"Anno di nascita", email:"E-mail", phone:"Telefono", club:"Sci club", optional:"facoltativo",
+  yearHint:"p.es. 2014", emailHint:"Per i bambini: e-mail di un genitore", phoneHintLeader:"Per domande il giorno della gara",
+  catLbl:"Categoria", catPending:"La categoria viene determinata dopo aver inserito sesso e anno di nascita",
+  singleTitle:"Dati dello sciatore / della sciatrice", singleSub:"La conferma viene inviata all'indirizzo e-mail indicato.",
+  leaderTitle:"Capo squadra", leaderSub:"I suoi dati come persona di contatto – anche se non partecipa. Il telefono è obbligatorio. Riceverà la conferma.",
+  leaderRuns:"Partecipo anch'io", leaderRunsIn:"nella squadra:", chooseTeam:"– scegliere la squadra –",
+  leaderNotRuns:"Se non partecipa, per lei non ci sono costi.",
+  leaderInTeam:"Il/la capo squadra partecipa in questa squadra:",
+  teamsTitle:"Squadre", teamN:"Squadra {n}", teamName:"Nome della squadra", teamNameHint:"Nome della squadra, p.es. «SC Meilen Kids»",
+  addRunner:"+ Aggiungi sciatore", addTeam:"+ Iscrivi un'altra squadra", removeTeam:"Rimuovi squadra", remove:"Rimuovi",
+  runnerN:"Sciatore {n}", useLeaderEmail:"Usa l'e-mail del capo squadra",
+  members:"{n} sciatori",
+  teamTooSmall:"Troppo pochi sciatori ({n}). Una squadra ne conta almeno 3 – le squadre con meno di 3 non vengono classificate. Ne aggiunga {m} o iscriva le persone individualmente.",
+  teamTooBig:"Troppi sciatori ({n}). Una squadra ne conta al massimo 5 – le squadre con 6 o più vengono divise. Si prega di dividere la squadra.",
+  splitBtn:"Dividi automaticamente in {k} squadre",
+  teamCatOk:"Classifica nella categoria a squadre <b>{cat}</b> e nella classifica generale a squadre.",
+  teamMixed:"Squadra mista: ammessa, ma senza 3 sciatori della stessa categoria a squadre – classifica solo nella classifica generale a squadre.",
+  teamTipNear:"Suggerimento: con una persona in più della categoria {cat}, la squadra verrebbe classificata anche in questa categoria.",
+  teamIncomplete:"La classifica a squadre verrà calcolata non appena sesso e anno di nascita di tutti i membri saranno inseriti.",
+  grp_JUG:"Giovani (JUG)", grp_FRAU:"Donne (FRAU)", grp_MAN:"Uomini (MAN)",
+  teamRulesTitle:"Regole per le squadre",
+  teamRules:["Una squadra conta da 3 a 5 sciatori; ogni persona corre in una sola squadra.","Categorie a squadre: JUG (cat. 1–4, 6–9), FRAU (cat. 5), MAN (cat. 10).","Le squadre miste sono ammesse; con almeno 3 sciatori di una categoria a squadre vengono classificate in essa.","Conta il tempo totale dei 3 sciatori più veloci. Tutte le squadre figurano inoltre in una classifica generale.","Le squadre con meno di 3 sciatori non vengono classificate, quelle con 6 o più vengono divise."],
+  e_req:"Campo obbligatorio", e_name:"Inserire un nome valido", e_year:"Anno tra {a} e {b}",
+  e_email:"Indirizzo e-mail non valido", e_phone:"Numero di telefono non valido", e_teamname_dup:"Questo nome di squadra è già usato",
+  e_dup_runner:"Questa persona è già inserita – ogni sciatore corre in una sola squadra.", e_leaderTeam:"Scegliere la squadra",
+  e_fix:"Correggere i campi evidenziati in rosso.", e_consent:"Si prega di confermare entrambi i punti.",
+  e_maxTeams:"Al massimo {n} squadre per iscrizione.",
+  back:"Indietro", next:"Continua al riepilogo", edit:"Modifica i dati",
+  reviewTitle:"Verifichi la sua iscrizione", contactTitle:"Persona di contatto", applicant:"Iscritto da",
+  runnersTitle:"Sciatori", colName:"Nome", colYear:"Anno", colCat:"Categoria", colTeam:"Squadra", colFee:"CHF",
+  teamsOverview:"Classifica a squadre", noTeam:"–", runsYes:"partecipa", runsNo:"non partecipa",
+  costsTitle:"Costi", lnAdult:"Adulti (cat. 5/10)", lnChild:"Bambini/giovani (cat. 1–4/6–9)", lnLate:"Supplemento iscrizione tardiva",
+  total:"Totale tassa d'iscrizione",
+  payInfo:"La tassa d'iscrizione si paga al ritiro dei pettorali (07.45–08.45, stazione a valle) – <b>solo CONTANTI o TWINT</b>. Nessun pagamento anticipato. I pettorali non restituiti vengono addebitati CHF {b}.–.",
+  cancelTitle:"Ritiro e annullamento",
+  cancel:["Si prega di ritirarsi il prima possibile, al più tardi entro il {d}, rispondendo all'e-mail di conferma.","Poiché la tassa viene pagata solo il giorno della gara, il ritiro non comporta costi.","Se la gara deve essere annullata, lo Skiclub informa il sabato dalle 16.00 su www.skiclub.ch e via e-mail. Nessuna tassa è dovuta."],
+  importantTitle:"Importante",
+  important:["Tuta da gara vietata – si scia con giacca o maglione (gara popolare).","L'assicurazione è a carico dei partecipanti. L'organizzatore declina ogni responsabilità verso partecipanti e terzi.","L'iscrizione è valida solo se riceve una conferma via e-mail."],
+  consentTerms:"Ho letto e accetto il bando, i costi e le condizioni di ritiro, inclusa l'esclusione di responsabilità.",
+  consentPrivacy:"Ho letto {link}. Sono autorizzato/a a trasmettere i dati di tutte le persone qui iscritte (per i minorenni come rappresentante legale o con il suo consenso) e le ho informate.",
+  privacyLink:"l'informativa sulla protezione dei dati",
+  submit:"Conferma iscrizione", submitting:"Invio in corso …",
+  submitErr:"L'invio non è riuscito. Verifichi la connessione Internet e riprovi (non si crea una doppia iscrizione).",
+  srvErr_closed:"L'iscrizione online è nel frattempo chiusa.",
+  srvErr_invalid:"L'iscrizione è stata rifiutata dal server (dati non validi). Si prega di verificare i dati.",
+  doneTitle:"Grazie – la sua iscrizione è stata ricevuta!",
+  doneText:"Riferimento: <b>{id}</b><br>A breve riceverà una conferma a <b>{email}</b>.",
+  doneWarn:"<b>Attenzione:</b> l'iscrizione è valida solo se riceve questa e-mail di conferma. Controlli anche lo spam. Senza conferma entro 24 ore contatti lo Skiclub Meilen.",
+  demoDone:"Modalità test – i seguenti dati verrebbero inviati al server:",
+  print:"Stampa riepilogo", newApp:"Nuova iscrizione",
+  footerPrivacy:"Nessun cookie, nessun tracciamento, nessun font esterno. I suoi dati sono visibili solo agli organizzatori.",
+  rYoung:"{y} e più giovani", rOld:"{y} e più anziani",
+  cat_MU10:"Ragazze U10", cat_MU12:"Ragazze U12", cat_MU14:"Ragazze U14", cat_MU16:"Ragazze U16", cat_Damen:"Donne",
+  cat_KU10:"Ragazzi U10", cat_KU12:"Ragazzi U12", cat_KU14:"Ragazzi U14", cat_KU16:"Ragazzi U16", cat_Herren:"Uomini",
+  kat:"Cat.", helpTitle:"Aiuto & bando", privacyTitle:"Informativa sulla protezione dei dati",
+  thNr:"N.", thCode:"Categoria", thYears:"Annate", thTeam:"Cat. squadra"
+}};
+
+/* Hilfe-Inhalte (aus der Ausschreibung 2027) */
+const HELP = {
+de:[
+ ["So funktioniert die Anmeldung", `<ol><li>Wählen Sie <b>Einzelanmeldung</b> oder <b>Teamanmeldung</b>.</li><li>Erfassen Sie die Angaben. Die Kategorie wird aus Geschlecht und Jahrgang automatisch bestimmt.</li><li>Bei Teams prüft die App laufend die Teamregeln und gibt Hinweise.</li><li>Prüfen Sie die Übersicht mit Kosten und Abmeldebedingungen und senden Sie die Anmeldung ab.</li><li>Sie erhalten eine Bestätigung per E-Mail – erst damit ist die Anmeldung gültig.</li></ol><p>Teamleiter/innen können mehrere Teams in einer Anmeldung erfassen und selbst mitfahren oder nicht.</p>`],
+ ["Rennen", `<p><b>Sonntag, 17. Januar 2027, 10.00 Uhr – Hoch-Ybrig</b><br>Grotzen-Piste, Riesenslalom mit ca. 40 Toren. Rennleitung: Skiclub Meilen.</p>`],
+ ["Kategorien", "@CATS"],
+ ["Einzelwertung", `<p>Jede/r Fahrer/in wird in der eigenen Kategorie einzeln bewertet. Pro Kategorie wird eine Rangliste verkündet. Die drei Zeitbesten jeder Kategorie werden ausgezeichnet (Medaillen, Podestplatz).</p>`],
+ ["Teamwertung", "@TEAMRULES"],
+ ["Startgeld & Nachmeldungen", `<ul><li>CHF 25.– pro Erwachsene/r (Kat. 5/10)</li><li>CHF 15.– pro Kind (Kat. 1/2/3/4/6/7/8/9)</li><li>Nachmeldungen nach Anmeldeschluss (Donnerstag, 14. Januar 2027): CHF 5.– zusätzlich pro Fahrer/in; nachgemeldete Fahrer/innen werden am Schluss der Startliste eingereiht.</li><li>Das Startgeld ist bei Übernahme der Startnummern zu entrichten – nur BAR oder TWINT.</li></ul>`],
+ ["Startnummern & Tageskarten", `<p>Ausgabe 07.45–08.45 Uhr an der Talstation. Rückgabe der Startnummern unmittelbar nach dem Rennen im Zielgelände. Nicht abgegebene Nummern werden mit CHF 30.– belastet.</p>`],
+ ["Besichtigung & Torfehler", `<p>Streckenbesichtigung bis 09.45 Uhr; die Startnummer ist sichtbar zu tragen. Das Befahren der Tore ist verboten.</p><p>Wer Torfehler begeht, wird nicht disqualifiziert, sondern erhält einen Zeitzuschlag von 10 Sekunden pro Torfehler.</p>`],
+ ["Ausrüstung", `<p>Rennanzug verboten, mit Jacke oder Pullover erlaubt (Volksskirennen).</p>`],
+ ["Auslosung", `<p>Die Startreihenfolge wird innerhalb der Kategorien per Zufall ausgelost.</p>`],
+ ["Rangverkündigung & Ranglisten", `<p>14.00 Uhr im Rest. Bärghus (Bergstation Seilbahn). Ranglisten ab 19.00 Uhr auf www.skiclub.ch sowie bei Swiss-Ski (KWO).</p>`],
+ ["Proteste", `<p>Proteste sind bis 30 Minuten nach Rennschluss beim Ziel einzureichen.</p>`],
+ ["Verpflegung", `<p>Getränke und feine Biskuits an der Skiclub-Bar, gesponsert von der delica AG.</p>`],
+ ["Sanität", `<p>Tel. <a href="tel:+41554146084">055 414 60 84</a></p>`],
+ ["Anmeldung & Bestätigung", `<p><b>Anmeldeschluss: Donnerstag, 14. Januar 2027.</b> Die Anmeldung ist nur gültig, wenn dem Absender per E-Mail eine Bestätigung zugestellt wird.</p>`],
+ ["Durchführung / Absage", `<p>Muss das Rennen vorgängig abgesagt werden, gibt es am Samstag ab 16.00 Uhr eine Info auf www.skiclub.ch, und es wird eine Info per E-Mail verschickt.</p>`],
+ ["Versicherung", `<p>Ist Sache der Teilnehmenden. Der Veranstalter lehnt jede Haftung gegenüber Teilnehmenden und Drittpersonen ab.</p>`],
+ ["Helfer/innen", `<p>Helfer/innen sind herzlich willkommen! Melden Sie sich über die <a href="${CONFIG.links.contact}" target="_blank" rel="noopener">Kontaktseite</a>.</p>`]
+],
+fr:[
+ ["Comment s'inscrire", `<ol><li>Choisissez <b>Inscription individuelle</b> ou <b>Inscription d'équipe</b>.</li><li>Saisissez les données. La catégorie est déterminée automatiquement à partir du sexe et de l'année de naissance.</li><li>Pour les équipes, l'application vérifie en continu les règles et donne des conseils.</li><li>Vérifiez le récapitulatif avec les coûts et les conditions de désinscription, puis envoyez l'inscription.</li><li>Vous recevez une confirmation par e-mail – l'inscription n'est valable qu'avec celle-ci.</li></ol><p>Les chef·fe·s d'équipe peuvent saisir plusieurs équipes dans une inscription et skier eux-mêmes ou non.</p>`],
+ ["Course", `<p><b>Dimanche 17 janvier 2027, 10h00 – Hoch-Ybrig</b><br>Piste Grotzen, slalom géant d'environ 40 portes. Direction de course : Skiclub Meilen.</p>`],
+ ["Catégories", "@CATS"],
+ ["Classement individuel", `<p>Chaque coureur est classé individuellement dans sa catégorie. Un classement est proclamé par catégorie. Les trois meilleurs temps de chaque catégorie sont récompensés (médailles, podium).</p>`],
+ ["Classement par équipe", "@TEAMRULES"],
+ ["Finance d'inscription & inscriptions tardives", `<ul><li>CHF 25.– par adulte (cat. 5/10)</li><li>CHF 15.– par enfant (cat. 1/2/3/4/6/7/8/9)</li><li>Inscriptions après la clôture (jeudi 14 janvier 2027) : CHF 5.– de plus par coureur ; placement en fin de liste de départ.</li><li>La finance est payée lors de la remise des dossards – uniquement en ESPÈCES ou TWINT.</li></ul>`],
+ ["Dossards & cartes journalières", `<p>Remise de 07h45 à 08h45 à la station inférieure. Restitution des dossards immédiatement après la course dans l'aire d'arrivée. Les dossards non rendus sont facturés CHF 30.–.</p>`],
+ ["Reconnaissance & fautes de porte", `<p>Reconnaissance du parcours jusqu'à 09h45 ; le dossard doit être porté visiblement. Il est interdit de passer les portes.</p><p>Une faute de porte n'entraîne pas de disqualification mais une pénalité de 10 secondes par faute.</p>`],
+ ["Équipement", `<p>Combinaison de course interdite ; veste ou pull autorisés (course populaire).</p>`],
+ ["Tirage au sort", `<p>L'ordre de départ est tiré au sort au sein des catégories.</p>`],
+ ["Proclamation des résultats", `<p>14h00 au restaurant Bärghus (station supérieure du téléphérique). Classements dès 19h00 sur www.skiclub.ch et chez Swiss-Ski (KWO).</p>`],
+ ["Réclamations", `<p>Les réclamations doivent être déposées à l'arrivée au plus tard 30 minutes après la fin de la course.</p>`],
+ ["Ravitaillement", `<p>Boissons et délicieux biscuits au bar du Skiclub, offerts par delica AG.</p>`],
+ ["Service sanitaire", `<p>Tél. <a href="tel:+41554146084">055 414 60 84</a></p>`],
+ ["Inscription & confirmation", `<p><b>Clôture des inscriptions : jeudi 14 janvier 2027.</b> L'inscription n'est valable que si une confirmation est envoyée par e-mail à l'expéditeur.</p>`],
+ ["Déroulement / annulation", `<p>Si la course doit être annulée, une information est publiée le samedi dès 16h00 sur www.skiclub.ch et envoyée par e-mail.</p>`],
+ ["Assurance", `<p>L'assurance est l'affaire des participants. L'organisateur décline toute responsabilité envers les participants et les tiers.</p>`],
+ ["Bénévoles", `<p>Les bénévoles sont les bienvenus ! Annoncez-vous via la <a href="${CONFIG.links.contact}" target="_blank" rel="noopener">page de contact</a>.</p>`]
+],
+it:[
+ ["Come iscriversi", `<ol><li>Scelga <b>Iscrizione individuale</b> o <b>Iscrizione di squadra</b>.</li><li>Inserisca i dati. La categoria viene determinata automaticamente da sesso e anno di nascita.</li><li>Per le squadre l'app verifica continuamente le regole e dà suggerimenti.</li><li>Verifichi il riepilogo con costi e condizioni di ritiro e invii l'iscrizione.</li><li>Riceverà una conferma via e-mail – solo con essa l'iscrizione è valida.</li></ol><p>I capi squadra possono inserire più squadre in un'unica iscrizione e partecipare o meno.</p>`],
+ ["Gara", `<p><b>Domenica 17 gennaio 2027, ore 10.00 – Hoch-Ybrig</b><br>Pista Grotzen, slalom gigante con circa 40 porte. Direzione gara: Skiclub Meilen.</p>`],
+ ["Categorie", "@CATS"],
+ ["Classifica individuale", `<p>Ogni sciatore viene classificato individualmente nella propria categoria. Per ogni categoria viene proclamata una classifica. I tre migliori tempi di ogni categoria vengono premiati (medaglie, podio).</p>`],
+ ["Classifica a squadre", "@TEAMRULES"],
+ ["Tassa d'iscrizione & iscrizioni tardive", `<ul><li>CHF 25.– per adulto (cat. 5/10)</li><li>CHF 15.– per bambino (cat. 1/2/3/4/6/7/8/9)</li><li>Iscrizioni dopo il termine (giovedì 14 gennaio 2027): CHF 5.– in più per sciatore; posizione in fondo alla lista di partenza.</li><li>La tassa si paga al ritiro dei pettorali – solo CONTANTI o TWINT.</li></ul>`],
+ ["Pettorali & carte giornaliere", `<p>Distribuzione 07.45–08.45 alla stazione a valle. Restituzione dei pettorali subito dopo la gara nella zona d'arrivo. I pettorali non restituiti vengono addebitati CHF 30.–.</p>`],
+ ["Ricognizione & errori di porta", `<p>Ricognizione del percorso fino alle 09.45; il pettorale va portato in modo visibile. È vietato passare le porte.</p><p>Chi commette un errore di porta non viene squalificato ma riceve una penalità di 10 secondi per errore.</p>`],
+ ["Equipaggiamento", `<p>Tuta da gara vietata; giacca o maglione ammessi (gara popolare).</p>`],
+ ["Sorteggio", `<p>L'ordine di partenza viene sorteggiato all'interno delle categorie.</p>`],
+ ["Premiazione & classifiche", `<p>Ore 14.00 al ristorante Bärghus (stazione a monte della funivia). Classifiche dalle 19.00 su www.skiclub.ch e presso Swiss-Ski (KWO).</p>`],
+ ["Reclami", `<p>I reclami vanno presentati all'arrivo entro 30 minuti dalla fine della gara.</p>`],
+ ["Ristoro", `<p>Bevande e ottimi biscotti al bar dello Skiclub, offerti da delica AG.</p>`],
+ ["Servizio sanitario", `<p>Tel. <a href="tel:+41554146084">055 414 60 84</a></p>`],
+ ["Iscrizione & conferma", `<p><b>Termine d'iscrizione: giovedì 14 gennaio 2027.</b> L'iscrizione è valida solo se al mittente viene inviata una conferma via e-mail.</p>`],
+ ["Svolgimento / annullamento", `<p>Se la gara deve essere annullata, il sabato dalle 16.00 viene pubblicata un'informazione su www.skiclub.ch e inviata via e-mail.</p>`],
+ ["Assicurazione", `<p>È a carico dei partecipanti. L'organizzatore declina ogni responsabilità verso partecipanti e terzi.</p>`],
+ ["Aiutanti", `<p>Gli aiutanti sono i benvenuti! Si annunci tramite la <a href="${CONFIG.links.contact}" target="_blank" rel="noopener">pagina di contatto</a>.</p>`]
+]};
+
+/* Datenschutzhinweise */
+const PRIVACY = {
+de:`<p><b>Verantwortlich:</b> Skiclub Meilen, Organisator des Zürichsee-Fähre Volksskirennens (Kontakt: <a href="${CONFIG.links.contact}" target="_blank" rel="noopener">skiclub.ch/kontakt</a>). Es gelten das Schweizer Datenschutzgesetz (DSG) und, soweit anwendbar, die EU-DSGVO.</p>
+<p><b>Welche Daten:</b> Vorname, Nachname, Geschlecht, Jahrgang, E-Mail, Telefon (für Teamleitende obligatorisch, sonst freiwillig), Verein (freiwillig), Teamname sowie bei Teamanmeldungen die Angaben der Teamleitung.</p>
+<p><b>Zweck:</b> Ausschliesslich Organisation und Durchführung des Rennens: Startliste, Kategorieneinteilung, Zeitmessung, Ranglisten, Bestätigung und Mitteilungen zum Rennen (z.B. Absage). Keine Werbung, keine Weitergabe an Dritte zu anderen Zwecken.</p>
+<p><b>Veröffentlichung:</b> Start- und Ranglisten mit Name, Vorname, Jahrgang, Verein, Kategorie, Team und Zeit werden am Renntag ausgehängt und auf www.skiclub.ch sowie bei Swiss-Ski veröffentlicht. E-Mail-Adressen und Telefonnummern werden nie veröffentlicht.</p>
+<p><b>Vertraulichkeit:</b> Die Anmeldungen sind nur für die Organisatoren des Skiclubs sichtbar. Andere Anmeldende sehen weder Ihre Daten noch bestehende Teams.</p>
+<p><b>Technik und Speicherort:</b> Dieses Formular wird über GitHub Pages (GitHub Inc., USA) ausgeliefert; dabei können technische Zugriffsdaten (z.B. IP-Adresse) in Server-Logs von GitHub anfallen. Die Anmeldedaten werden verschlüsselt (HTTPS) an eine Google-Tabelle des Skiclubs übermittelt (Google, Rechenzentren auch ausserhalb der Schweiz/EU; Absicherung über Standardvertragsklauseln). Die Bestätigung wird per E-Mail über Google versandt. Das Formular setzt keine Cookies, verwendet kein Tracking und lädt keine externen Schriften oder Skripte; Ihre Eingaben werden nicht im Browser gespeichert.</p>
+<p><b>Aufbewahrung:</b> E-Mail-Adressen und Telefonnummern werden spätestens am ${fmtDateStatic(CONFIG.deleteContactsBy,"de-CH")} gelöscht. Ranglisten bleiben als Vereinschronik bestehen.</p>
+<p><b>Minderjährige:</b> Für Kinder und Jugendliche unter 16 Jahren erfolgt die Anmeldung durch oder mit Einverständnis einer erziehungsberechtigten Person.</p>
+<p><b>Ihre Rechte:</b> Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Datenherausgabe. Wenden Sie sich an den Skiclub Meilen. Sie können sich zudem beim EDÖB bzw. einer EU-Aufsichtsbehörde beschweren.</p>
+<p>Siehe auch die allgemeine <a href="${CONFIG.links.clubPrivacy}" target="_blank" rel="noopener">Datenschutzerklärung des Skiclubs</a>.</p>`,
+fr:`<p><b>Responsable :</b> Skiclub Meilen, organisateur de la course populaire Zürichsee-Fähre (contact : <a href="${CONFIG.links.contact}" target="_blank" rel="noopener">skiclub.ch/kontakt</a>). La loi suisse sur la protection des données (LPD) et, si applicable, le RGPD de l'UE s'appliquent.</p>
+<p><b>Données :</b> prénom, nom, sexe, année de naissance, e-mail, téléphone (obligatoire pour les chef·fe·s d'équipe, sinon facultatif), club (facultatif), nom d'équipe et, pour les inscriptions d'équipe, les données du/de la chef·fe d'équipe.</p>
+<p><b>Finalité :</b> uniquement l'organisation et le déroulement de la course : liste de départ, catégories, chronométrage, classements, confirmation et communications liées à la course (p.ex. annulation). Pas de publicité, pas de transmission à des tiers à d'autres fins.</p>
+<p><b>Publication :</b> les listes de départ et classements avec nom, prénom, année, club, catégorie, équipe et temps sont affichés le jour de la course et publiés sur www.skiclub.ch et chez Swiss-Ski. Les e-mails et numéros de téléphone ne sont jamais publiés.</p>
+<p><b>Confidentialité :</b> les inscriptions ne sont visibles que par les organisateurs du Skiclub. Les autres personnes inscrites ne voient ni vos données ni les équipes existantes.</p>
+<p><b>Technique et lieu de stockage :</b> ce formulaire est fourni via GitHub Pages (GitHub Inc., États-Unis) ; des données techniques d'accès (p.ex. adresse IP) peuvent figurer dans les journaux de GitHub. Les données sont transmises de manière chiffrée (HTTPS) à un tableau Google du Skiclub (Google, centres de données aussi hors de Suisse/UE ; garanties par clauses contractuelles types). La confirmation est envoyée par e-mail via Google. Le formulaire n'utilise ni cookies, ni suivi, ni polices ou scripts externes ; vos saisies ne sont pas enregistrées dans le navigateur.</p>
+<p><b>Conservation :</b> les e-mails et numéros de téléphone sont supprimés au plus tard le ${fmtDateStatic(CONFIG.deleteContactsBy,"fr-CH")}. Les classements sont conservés comme chronique du club.</p>
+<p><b>Mineurs :</b> pour les enfants et jeunes de moins de 16 ans, l'inscription se fait par ou avec l'accord d'un représentant légal.</p>
+<p><b>Vos droits :</b> accès, rectification, effacement, limitation, opposition et portabilité. Adressez-vous au Skiclub Meilen. Vous pouvez aussi déposer une plainte auprès du PFPDT ou d'une autorité de contrôle de l'UE.</p>
+<p>Voir aussi la <a href="${CONFIG.links.clubPrivacy}" target="_blank" rel="noopener">déclaration de protection des données du Skiclub</a>.</p>`,
+it:`<p><b>Titolare:</b> Skiclub Meilen, organizzatore della gara popolare Zürichsee-Fähre (contatto: <a href="${CONFIG.links.contact}" target="_blank" rel="noopener">skiclub.ch/kontakt</a>). Si applicano la legge svizzera sulla protezione dei dati (LPD) e, se applicabile, il GDPR dell'UE.</p>
+<p><b>Dati:</b> nome, cognome, sesso, anno di nascita, e-mail, telefono (obbligatorio per i capi squadra, altrimenti facoltativo), sci club (facoltativo), nome della squadra e, per le iscrizioni di squadra, i dati del capo squadra.</p>
+<p><b>Scopo:</b> esclusivamente organizzazione e svolgimento della gara: lista di partenza, categorie, cronometraggio, classifiche, conferma e comunicazioni sulla gara (p.es. annullamento). Nessuna pubblicità, nessuna trasmissione a terzi per altri scopi.</p>
+<p><b>Pubblicazione:</b> liste di partenza e classifiche con nome, cognome, anno, sci club, categoria, squadra e tempo vengono affisse il giorno della gara e pubblicate su www.skiclub.ch e presso Swiss-Ski. E-mail e numeri di telefono non vengono mai pubblicati.</p>
+<p><b>Riservatezza:</b> le iscrizioni sono visibili solo agli organizzatori dello Skiclub. Gli altri iscritti non vedono né i suoi dati né le squadre esistenti.</p>
+<p><b>Tecnica e luogo di archiviazione:</b> questo modulo è fornito tramite GitHub Pages (GitHub Inc., USA); dati tecnici di accesso (p.es. indirizzo IP) possono essere registrati nei log di GitHub. I dati vengono trasmessi in modo cifrato (HTTPS) a una tabella Google dello Skiclub (Google, centri dati anche fuori da Svizzera/UE; garanzie tramite clausole contrattuali tipo). La conferma viene inviata via e-mail tramite Google. Il modulo non usa cookie, tracciamento, font o script esterni; i dati inseriti non vengono salvati nel browser.</p>
+<p><b>Conservazione:</b> e-mail e numeri di telefono vengono cancellati al più tardi il ${fmtDateStatic(CONFIG.deleteContactsBy,"it-CH")}. Le classifiche restano come cronaca del club.</p>
+<p><b>Minorenni:</b> per bambini e giovani sotto i 16 anni l'iscrizione avviene tramite o con il consenso di un rappresentante legale.</p>
+<p><b>I suoi diritti:</b> accesso, rettifica, cancellazione, limitazione, opposizione e portabilità. Si rivolga allo Skiclub Meilen. Può inoltre presentare reclamo all'IFPDT o a un'autorità di controllo dell'UE.</p>
+<p>Vedi anche la <a href="${CONFIG.links.clubPrivacy}" target="_blank" rel="noopener">dichiarazione sulla protezione dei dati dello Skiclub</a>.</p>`
+};
+function fmtDateStatic(iso, loc){ return new Date(iso + "T12:00:00").toLocaleDateString(loc, {day:"numeric", month:"long", year:"numeric"}); }
+
+/* =====================================================================
+   HILFSFUNKTIONEN
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const LOCALES = {de:"de-CH", fr:"fr-CH", it:"it-CH"};
+const params = new URLSearchParams(location.search);
+let L = (() => {
+  const p = (params.get("lang") || "").toLowerCase();
+  if (I18N[p]) return p;
+  const n = (navigator.language || "de").slice(0,2).toLowerCase();
+  return I18N[n] ? n : "de";
+})();
+function t(k, v){
+  let s = I18N[L][k] ?? I18N.de[k] ?? k;
+  if (typeof s === "string" && v) s = s.replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
+  return s;
+}
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ");
+const NAME_RE = /^[\p{L}][\p{L}\p{M}' .\-’]*$/u;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const validPhone = s => /^[+0-9 ()\/.\-]{7,25}$/.test(s) && (s.match(/\d/g) || []).length >= 9;
+// ?testnow=2027-01-15 simuliert ein Datum (nur Anzeige; der Server prüft selbst)
+const NOW = () => params.get("testnow") ? new Date(params.get("testnow")) : new Date();
+const isLate = () => NOW() > new Date(CONFIG.deadline);
+const isClosed = () => NOW() > new Date(CONFIG.closeAt);
+const fmtDate = (iso, withTime) => new Date(iso).toLocaleString(LOCALES[L], withTime
+  ? {weekday:"long", day:"numeric", month:"long", year:"numeric", hour:"2-digit", minute:"2-digit", timeZone:"Europe/Zurich"}
+  : {weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"Europe/Zurich"});
+const chf = n => n.toFixed(2);
+let _uid = 0; const uid = () => "x" + (++_uid);
+function newId(){
+  const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = new Uint8Array(7); crypto.getRandomValues(b);
+  return CONFIG.idPrefix + "-" + Array.from(b, x => a[x % a.length]).join("");
+}
+
+/* =====================================================================
+   ZUSTAND
+   ===================================================================== */
+const newPerson = () => ({first:"", last:"", sex:"", year:"", email:"", phone:"", club:""});
+const newRunner = () => Object.assign(newPerson(), {id: uid(), club: S && S.leader ? S.leader.club : ""});
+let S;
+function freshState(){
+  S = {step:"mode", mode:null, showErrors:false, single:newPerson(),
+       leader:Object.assign(newPerson(), {runs:false, runsTeam:""}),
+       teams:[], consentTerms:false, consentPrivacy:false, appId:null,
+       submitting:false, submitError:"", result:null};
+  S.teams.push({id: uid(), name:"", runners:[newRunner(), newRunner(), newRunner()]});
+}
+freshState();
+
+function objOf(path){
+  const p = path.split(".");
+  if (p[0] === "single") return [S.single, p[1]];
+  if (p[0] === "leader") return [S.leader, p[1]];
+  if (p[0] === "t"){
+    const tm = S.teams.find(x => x.id === p[1]); if (!tm) return [null];
+    if (p[2] === "name") return [tm, "name"];
+    const r = tm.runners.find(x => x.id === p[3]); return [r, p[4]];
+  }
+  return [null];
+}
+const teamById = id => S.teams.find(x => x.id === id);
+const leaderIn = tm => S.leader.runs && S.leader.runsTeam === tm.id;
+function teamMembers(tm){ const m = tm.runners.slice(); if (leaderIn(tm)) m.unshift(Object.assign({isLeader:true}, S.leader)); return m; }
+const teamLabel = (tm, i) => tm.name.trim() || t("teamN", {n: (i ?? S.teams.indexOf(tm)) + 1});
+
+function evalTeam(tm){
+  const m = teamMembers(tm), n = m.length, counts = {JUG:0, FRAU:0, MAN:0};
+  let unknown = 0;
+  m.forEach(r => { const c = catOf(r.sex, r.year); if (c) counts[c.grp]++; else unknown++; });
+  const msgs = []; let level = "info", teamCat = null;
+  if (n < CONFIG.teamMin){ level = "err"; msgs.push(["err", t("teamTooSmall", {n, m: CONFIG.teamMin - n})]); }
+  else if (n > CONFIG.teamMax){ level = "err"; msgs.push(["err", t("teamTooBig", {n})]); }
+  else {
+    teamCat = GROUPS.find(g => counts[g] >= 3) || null;
+    if (teamCat){ level = "ok"; msgs.push(["ok", t("teamCatOk", {cat: t("grp_" + teamCat)})]); }
+    else if (!unknown){
+      msgs.push(["info", t("teamMixed")]);
+      const near = GROUPS.find(g => counts[g] === 2);
+      if (near && n < CONFIG.teamMax) msgs.push(["tip", t("teamTipNear", {cat: t("grp_" + near)})]);
+    }
+  }
+  if (unknown && n >= CONFIG.teamMin && n <= CONFIG.teamMax && !teamCat) msgs.push(["info", t("teamIncomplete")]);
+  return {n, counts, teamCat, level, msgs};
+}
+
+function allRunners(){
+  if (S.mode === "single") return [Object.assign({team:""}, S.single)];
+  const out = [];
+  S.teams.forEach((tm, i) => teamMembers(tm).forEach(r => out.push(Object.assign({}, r, {team: teamLabel(tm, i)}))));
+  return out;
+}
+const feeOf = r => (isAdult(catOf(r.sex, r.year)) ? CONFIG.feeAdult : CONFIG.feeChild) + (isLate() ? CONFIG.feeLate : 0);
+
+/* =====================================================================
+   VALIDIERUNG
+   ===================================================================== */
+function validate(){
+  const E = {};
+  const chk = (p, o, phoneReq) => {
+    ["first","last"].forEach(k => { const v = o[k].trim(); if (!v) E[p+"."+k] = "e_req"; else if (!NAME_RE.test(v)) E[p+"."+k] = "e_name"; });
+    if (!o.sex) E[p+".sex"] = "e_req";
+    const y = String(o.year).trim();
+    if (!y) E[p+".year"] = "e_req"; else if (!/^\d{4}$/.test(y) || +y < CONFIG.yearMin || +y > CONFIG.yearMax) E[p+".year"] = "e_year";
+    const em = o.email.trim();
+    if (!em) E[p+".email"] = "e_req"; else if (!EMAIL_RE.test(em)) E[p+".email"] = "e_email";
+    const ph = o.phone.trim();
+    if (!ph){ if (phoneReq) E[p+".phone"] = "e_req"; } else if (!validPhone(ph)) E[p+".phone"] = "e_phone";
+  };
+  if (S.mode === "single"){ chk("single", S.single, false); return E; }
+  chk("leader", S.leader, true);
+  if (S.leader.runs && !teamById(S.leader.runsTeam)) E["leader.runsTeam"] = "e_leaderTeam";
+  const names = {}, seen = {};
+  const key = o => norm(o.first) + "|" + norm(o.last) + "|" + String(o.year).trim();
+  if (S.leader.runs && S.leader.first && S.leader.last && S.leader.year) seen[key(S.leader)] = 1;
+  S.teams.forEach(tm => {
+    const p = "t." + tm.id, nm = norm(tm.name);
+    if (!nm) E[p+".name"] = "e_req"; else if (names[nm]) E[p+".name"] = "e_teamname_dup"; else names[nm] = 1;
+    tm.runners.forEach(r => {
+      chk(p+".r."+r.id, r, false);
+      if (r.first.trim() && r.last.trim() && r.year){ const k = key(r); if (seen[k]) E[p+".r."+r.id+".first"] = "e_dup_runner"; else seen[k] = 1; }
+    });
+    const ev = evalTeam(tm);
+    if (ev.n < CONFIG.teamMin || ev.n > CONFIG.teamMax) E[p+".size"] = "size";
+  });
+  return E;
+}
+function showErrors(E){
+  $$(".err[data-for]").forEach(el => { const k = E[el.dataset.for]; el.textContent = k ? t(k, {a: CONFIG.yearMin, b: CONFIG.yearMax}) : ""; });
+  $$("[data-k]").forEach(el => { const bad = !!E[el.dataset.k]; const host = el.closest(".fld"); if (host) host.classList.toggle("invalid", bad); el.setAttribute("aria-invalid", bad ? "true" : "false"); });
+  const sum = $("#errsum"); if (sum) sum.textContent = Object.keys(E).length ? t("e_fix") : "";
+}
+
+/* =====================================================================
+   RENDERING
+   ===================================================================== */
+const ICON_SKIER = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="15.5" cy="3.5" r="2"/><path d="M3 20.5 21 16l.4 1.4L3.4 22zM9 7.5l4-1.6c.6-.2 1.3 0 1.6.6l1.3 2.4 2.6.9-.6 1.6-3.2-1.1-.8-1.4-1.6.8 2.4 2.6-.9 4.2-1.8.4.8-3.8-3-2.2-.8 1.8-2.6.5-.3-1.6 1.9-.4z"/></svg>`;
+const ICON_TEAM = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="6" r="3"/><circle cx="5" cy="8" r="2.3"/><circle cx="19" cy="8" r="2.3"/><path d="M12 10c3 0 5 1.8 5 4.3V19H7v-4.7C7 11.8 9 10 12 10zM5 11.5c.8 0 1.4.1 2 .4-.9 1-1.3 2.2-1.3 3.6V19H1v-4c0-2 1.8-3.5 4-3.5zm14 0c2.2 0 4 1.5 4 3.5v4h-4.7v-3.5c0-1.4-.4-2.6-1.3-3.6.6-.3 1.2-.4 2-.4z"/></svg>`;
+const ICON_HELP = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2zm2.1-7.7-.9.9c-.7.7-1.2 1.3-1.2 2.8h-2v-.5c0-1.1.5-2.1 1.2-2.8l1.2-1.3c.4-.4.6-.9.6-1.4a2 2 0 0 0-4 0H8a4 4 0 0 1 8 0c0 .9-.4 1.7-.9 2.3z"/></svg>`;
+
+function header(){
+  return `<header class="hdr"><div class="hdr-in">
+    <a class="logo" href="${CONFIG.links.race}" title="Skiclub Meilen"><img src="${LOGO}" alt="Skiclub Meilen Logo"></a>
+    <div class="ttl"><div class="club">${t("clubName")} · ${t("appTitle")}</div>
+      <h1>Zürichsee-Fähre <span>Volksskirennen</span> 2027</h1>
+      <div class="when">${t("raceWhen")}</div>
+      <div class="when">${t("deadlineInfo", {d: fmtDate(CONFIG.deadline)})}</div></div>
+    <div class="tools">
+      <div class="langs" role="group" aria-label="Sprache / Langue / Lingua">${["de","fr","it"].map(l => `<button data-act="lang" data-v="${l}" aria-pressed="${l===L}" lang="${l}">${l.toUpperCase()}</button>`).join("")}</div>
+      <button class="btn-help" data-act="help">${ICON_HELP}${t("help")}</button>
+    </div></div>
+    <div class="badge-date" aria-hidden="true">${t("dateBadge")}</div>
+  </header>`;
+}
+function banners(){
+  let h = "";
+  if (!CONFIG.endpoint) h += `<div class="banner demo">${t("demoBanner")}</div>`;
+  if (isClosed()) h += `<div class="banner late">${t("closedBanner")}</div>`;
+  else if (isLate()) h += `<div class="banner late">${t("lateBanner", {f: CONFIG.feeLate})}</div>`;
+  return h;
+}
+function stepper(){
+  const idx = {mode:0, form:1, review:2, done:3}[S.step];
+  return `<ol class="steps" aria-label="Schritte">${t("steps").map((s, i) => `<li class="${i<idx?"done":""} ${i===idx?"on":""}" ${i===idx?'aria-current="step"':""}>${s}</li>`).join("")}</ol>`;
+}
+
+function field(path, label, opt = {}){
+  const [o, k] = objOf(path);
+  const req = !!opt.req;
+  return `<label class="fld"><span class="lbl">${label}${req ? ' <b class="req">*</b>' : ` <i class="opt">(${t("optional")})</i>`}</span>
+    <input type="${opt.type || "text"}" data-k="${path}" value="${esc(o[k])}" maxlength="${opt.max || 60}" autocomplete="${opt.ac || "off"}" ${opt.num ? 'inputmode="numeric" pattern="[0-9]*"' : ""} ${opt.ph ? `placeholder="${esc(opt.ph)}"` : ""} ${req ? 'aria-required="true"' : ""}>
+    ${opt.hint ? `<small class="hint">${opt.hint}</small>` : ""}<span class="err" data-for="${path}" aria-live="polite"></span></label>`;
+}
+function sexField(path){
+  const [o, k] = objOf(path);
+  return `<fieldset class="fld"><legend class="lbl">${t("sex")} <b class="req">*</b></legend><div class="seg">
+    ${["F","M"].map(v => `<label><input type="radio" name="${path}" data-k="${path}" value="${v}" ${o[k]===v?"checked":""}><span>${t("sex_"+v)}</span></label>`).join("")}
+    </div><span class="err" data-for="${path}"></span></fieldset>`;
+}
+function personFields(p, {phoneReq = false, self = false, runner = false} = {}){
+  return `<div class="grid">
+    ${field(p+".first", t("first"), {req:true, ac: self ? "given-name" : "off"})}
+    ${field(p+".last", t("last"), {req:true, ac: self ? "family-name" : "off"})}
+    ${sexField(p+".sex")}
+    ${field(p+".year", t("year"), {req:true, num:true, max:4, ph:t("yearHint")})}
+    ${field(p+".email", t("email"), {req:true, type:"email", max:100, ac: self ? "email" : "off", hint: (runner || !self || S.mode==="single") ? t("emailHint") : ""})}
+    ${field(p+".phone", t("phone"), {req:phoneReq, type:"tel", max:25, ac: self ? "tel" : "off", hint: phoneReq ? t("phoneHintLeader") : ""})}
+    ${field(p+".club", t("club"), {max:60, ph:"SC …"})}
+  </div>${self && S.mode === "team" && !S.leader.runs ? "" : `<div class="catline" data-cat="${p}"></div>`}`;
+}
+function catBadge(o){
+  const c = o && catOf(o.sex, String(o.year).trim());
+  if (!c) return `<span class="cat pending">${t("catLbl")}: ${t("catPending")}</span>`;
+  return `<span class="cat"><b>${t("kat")} ${c.nr}</b> ${c.code} – ${t("cat_"+c.code)} (${rangeOf(c.k)}) · ${t("grp_"+c.grp)}</span>`;
+}
+function catText(c){ return c ? `${c.nr} · ${c.code}` : "–"; }
+
+function viewMode(){
+  return `<section class="card"><h2>${t("chooseTitle")}</h2><p class="sub">${t("chooseSub")}</p>
+    <div class="modes">
+      <button class="mode" data-act="mode" data-v="single" ${isClosed()?"disabled":""}>${ICON_SKIER}<b>${t("modeSingle")}</b><span>${t("modeSingleDesc")}</span></button>
+      <button class="mode" data-act="mode" data-v="team" ${isClosed()?"disabled":""}>${ICON_TEAM}<b>${t("modeTeam")}</b><span>${t("modeTeamDesc")}</span></button>
+    </div></section>`;
+}
+function viewForm(){
+  let h = `<div id="errsum" class="errsum" role="alert"></div>`;
+  if (S.mode === "single"){
+    h += `<section class="card"><h2>${t("singleTitle")}</h2><p class="sub">${t("singleSub")}</p>${personFields("single", {self:true})}</section>`;
+  } else {
+    h += `<section class="card lead"><h2>${t("leaderTitle")}</h2><p class="sub">${t("leaderSub")}</p>${personFields("leader", {phoneReq:true, self:true})}
+      <label class="chk"><input type="checkbox" data-k="leader.runs" data-rerender ${S.leader.runs?"checked":""}><span><b>${t("leaderRuns")}</b></span></label>
+      ${S.leader.runs ? `<div class="fld row-inline"><span class="lbl">${t("leaderRunsIn")}</span><select id="leaderTeamSel" data-k="leader.runsTeam" data-rerender></select><span class="err" data-for="leader.runsTeam"></span></div>`
+                      : `<p class="sub" style="margin:0">${t("leaderNotRuns")}</p>`}
+    </section>
+    <section class="card team"><h2>${t("teamsTitle")}</h2>
+      <div class="rules"><b>${t("teamRulesTitle")}</b><ul>${t("teamRules").map(x => `<li>${x}</li>`).join("")}</ul></div>
+    </section>`;
+    S.teams.forEach((tm, i) => {
+      h += `<section class="card team" id="team-${tm.id}">
+        <div class="team-h"><h2 data-teamtitle="${tm.id}" style="margin:0 0 4px;flex-basis:100%">${esc(teamLabel(tm, i))}</h2>
+          ${field("t."+tm.id+".name", t("teamName"), {req:true, max:40, hint:t("teamNameHint")})}
+          ${S.teams.length > 1 ? `<button class="btn btn-d" data-act="rmTeam" data-t="${tm.id}">${t("removeTeam")}</button>` : ""}</div>
+        <div data-status="${tm.id}"></div>
+        <div data-leadmark="${tm.id}"></div>
+        ${tm.runners.map((r, j) => `<div class="runner"><div class="runner-h"><b>${t("runnerN", {n: j + 1 + (leaderIn(tm) ? 1 : 0)})}</b>
+            <span><button class="lnk" data-act="leaderEmail" data-t="${tm.id}" data-r="${r.id}">${t("useLeaderEmail")}</button>
+            &nbsp; <button class="btn btn-d" data-act="rmRunner" data-t="${tm.id}" data-r="${r.id}" aria-label="${t("remove")} ${t("runnerN",{n:j+1})}">${t("remove")}</button></span></div>
+            ${personFields("t."+tm.id+".r."+r.id, {runner:true})}</div>`).join("")}
+        <button class="btn btn-s" data-act="addRunner" data-t="${tm.id}" ${teamMembers(tm).length >= CONFIG.maxRunnersPerTeamInput ? "disabled" : ""}>${t("addRunner")}</button>
+      </section>`;
+    });
+    h += `<p><button class="btn btn-s" data-act="addTeam" ${S.teams.length >= CONFIG.maxTeams ? "disabled" : ""}>${t("addTeam")}</button>
+      ${S.teams.length >= CONFIG.maxTeams ? `<small class="hint"> ${t("e_maxTeams", {n: CONFIG.maxTeams})}</small>` : ""}</p>`;
+  }
+  h += `<div class="actions"><button class="btn btn-s" data-act="back">← ${t("back")}</button><button class="btn btn-p" data-act="next">${t("next")} →</button></div>`;
+  return h;
+}
+function statusHtml(tm){
+  const ev = evalTeam(tm);
+  const cls = ev.level === "err" ? "st-err" : ev.level === "ok" ? "st-ok" : "st-info";
+  const k = Math.ceil(ev.n / CONFIG.teamMax);
+  return `<div class="status ${cls}" role="status"><div class="cnt"><span><b>${t("members", {n: ev.n})}</b></span>${GROUPS.map(g => `<span>${t("grp_"+g)}: ${ev.counts[g]}</span>`).join("")}</div>
+    ${ev.msgs.map(([c, m]) => `<p class="m-${c}">${m}</p>`).join("")}
+    ${ev.n > CONFIG.teamMax ? `<p><button class="btn btn-p" data-act="split" data-t="${tm.id}">${t("splitBtn", {k})}</button></p>` : ""}</div>`;
+}
+function leadmarkHtml(tm){
+  if (!leaderIn(tm)) return "";
+  const l = S.leader, c = catOf(l.sex, l.year);
+  return `<div class="leadmark">${t("leaderInTeam")} <b>${esc(l.first)} ${esc(l.last)}</b> ${l.year ? "(" + esc(l.year) + ")" : ""} · ${c ? `${t("kat")} ${c.nr} ${c.code}` : "…"}</div>`;
+}
+
+function reviewInner(){
+  const rs = allRunners();
+  let nA = 0, nC = 0;
+  rs.forEach(r => isAdult(catOf(r.sex, r.year)) ? nA++ : nC++);
+  const late = isLate(), nL = late ? rs.length : 0;
+  const total = nA * CONFIG.feeAdult + nC * CONFIG.feeChild + nL * CONFIG.feeLate;
+  const c = S.mode === "single" ? S.single : S.leader;
+  let h = `<section class="card"><h2>${S.mode === "single" ? t("modeSingle") : t("modeTeam")}</h2>
+    <h3>${S.mode === "single" ? t("contactTitle") : t("leaderTitle")}</h3>
+    <dl class="kv"><dt>${t("colName")}</dt><dd>${esc(c.first)} ${esc(c.last)}</dd>
+      <dt>${t("year")}</dt><dd>${esc(c.year)} · ${t("sex_"+c.sex)}</dd>
+      <dt>${t("email")}</dt><dd>${esc(c.email)}</dd>
+      ${c.phone ? `<dt>${t("phone")}</dt><dd>${esc(c.phone)}</dd>` : ""}
+      ${c.club ? `<dt>${t("club")}</dt><dd>${esc(c.club)}</dd>` : ""}
+      ${S.mode === "team" ? `<dt>&nbsp;</dt><dd>${S.leader.runs ? t("runsYes") : t("runsNo")}</dd>` : ""}</dl>
+    <h3 style="margin-top:14px">${t("runnersTitle")} (${rs.length})</h3>
+    <div class="tblwrap"><table><thead><tr><th>${t("colName")}</th><th>${t("colYear")}</th><th>${t("colCat")}</th>${S.mode==="team"?`<th>${t("colTeam")}</th>`:""}<th class="num">${t("colFee")}</th></tr></thead><tbody>
+    ${rs.map(r => { const ct = catOf(r.sex, r.year); return `<tr><td>${esc(r.first)} ${esc(r.last)}${r.isLeader ? " ★" : ""}${r.club ? `<br><small class="hint">${esc(r.club)}</small>` : ""}</td><td>${esc(r.year)}</td><td>${t("kat")} ${catText(ct)}<br><small class="hint">${ct ? t("cat_"+ct.code) : ""}</small></td>${S.mode==="team"?`<td>${esc(r.team)}</td>`:""}<td class="num">${chf(feeOf(r))}</td></tr>`; }).join("")}
+    </tbody></table></div>`;
+  if (S.mode === "team"){
+    h += `<h3 style="margin-top:14px">${t("teamsOverview")}</h3><ul>${S.teams.map((tm, i) => { const ev = evalTeam(tm);
+      return `<li><b>${esc(teamLabel(tm, i))}</b> – ${t("members", {n: ev.n})}: ${ev.teamCat ? t("teamCatOk", {cat: t("grp_"+ev.teamCat)}) : t("teamMixed")}</li>`; }).join("")}</ul>`;
+  }
+  h += `</section><section class="card"><h2>${t("costsTitle")}</h2><div class="tblwrap"><table><tbody>
+      ${nA ? `<tr><td>${t("lnAdult")}</td><td class="num">${nA} × ${chf(CONFIG.feeAdult)}</td><td class="num">${chf(nA * CONFIG.feeAdult)}</td></tr>` : ""}
+      ${nC ? `<tr><td>${t("lnChild")}</td><td class="num">${nC} × ${chf(CONFIG.feeChild)}</td><td class="num">${chf(nC * CONFIG.feeChild)}</td></tr>` : ""}
+      ${nL ? `<tr><td>${t("lnLate")}</td><td class="num">${nL} × ${chf(CONFIG.feeLate)}</td><td class="num">${chf(nL * CONFIG.feeLate)}</td></tr>` : ""}
+    </tbody><tfoot><tr><td>${t("total")}</td><td></td><td class="num">CHF ${chf(total)}</td></tr></tfoot></table></div>
+    <p>${t("payInfo", {b: CONFIG.bibFee})}</p>
+    <div class="box cancel"><h3>${t("cancelTitle")}</h3><ul>${t("cancel").map(x => `<li>${x.replace("{d}", fmtDate(CONFIG.cancelBy, true))}</li>`).join("")}</ul></div>
+    <div class="box warn"><h3>${t("importantTitle")}</h3><ul>${t("important").map(x => `<li>${x}</li>`).join("")}</ul></div></section>`;
+  return {html: h, total};
+}
+function viewReview(){
+  const {html} = reviewInner();
+  return html + `<section class="card no-print"><div id="errsum" class="errsum" role="alert">${S.consentError ? t("e_consent") : ""}</div>
+    <label class="chk"><input type="checkbox" data-k="consentTerms" ${S.consentTerms?"checked":""}><span>${t("consentTerms")}</span></label>
+    <label class="chk"><input type="checkbox" data-k="consentPrivacy" ${S.consentPrivacy?"checked":""}><span>${t("consentPrivacy", {link: `<a href="#" data-act="privacy">${t("privacyLink")}</a>`})}</span></label>
+    <div style="position:absolute;left:-5000px" aria-hidden="true"><label>Website <input type="text" id="hp_website" tabindex="-1" autocomplete="off"></label></div>
+    ${S.submitError ? `<div class="banner late" role="alert">${S.submitError}</div>` : ""}
+    <div class="actions"><button class="btn btn-s" data-act="edit" ${S.submitting?"disabled":""}>← ${t("edit")}</button>
+    <button class="btn btn-g" data-act="submit" ${S.submitting?"disabled":""}>${S.submitting ? t("submitting") : "✓ " + t("submit")}</button></div></section>`;
+}
+function viewDone(){
+  const r = S.result;
+  return `<section class="card"><div class="done-ico" aria-hidden="true">✓</div><h2>${t("doneTitle")}</h2>
+    <p>${t("doneText", {id: esc(r.id), email: esc(r.email)})}</p>
+    <div class="box warn">${t("doneWarn")}</div>
+    ${r.demo ? `<details open><summary>${t("demoDone")}</summary><pre class="demo">${esc(r.demo)}</pre></details>` : ""}
+    <div class="actions"><button class="btn btn-s" data-act="print">🖨 ${t("print")}</button><button class="btn btn-p" data-act="new">${t("newApp")}</button></div></section>
+    <div class="print-only"><p><b>${t("doneText", {id: esc(r.id), email: esc(r.email)}).replace("<br>", " · ")}</b></p>${r.summary}</div>`;
+}
+function footer(){
+  return `<footer><p>${t("footerPrivacy")}</p><p><a href="#" data-act="privacy">${t("privacy")}</a> · <a href="${CONFIG.links.imprint}" target="_blank" rel="noopener">${t("imprint")}</a> · <a href="${CONFIG.links.race}">www.skiclub.ch</a></p></footer>`;
+}
+
+function render(){
+  document.documentElement.lang = L;
+  document.title = `${t("appTitle")} – Zürichsee-Fähre Volksskirennen 2027 – Skiclub Meilen`;
+  const body = {mode: viewMode, form: viewForm, review: viewReview, done: viewDone}[S.step]();
+  $("#app").innerHTML = header() + `<main>${banners()}${stepper()}${body}</main>` + footer();
+  refresh();
+}
+function refresh(){
+  $$("[data-cat]").forEach(el => { const [o] = objOf(el.dataset.cat); el.innerHTML = catBadge(o); });
+  $$("[data-status]").forEach(el => { const tm = teamById(el.dataset.status); if (tm) el.innerHTML = statusHtml(tm); });
+  $$("[data-leadmark]").forEach(el => { const tm = teamById(el.dataset.leadmark); if (tm) el.innerHTML = leadmarkHtml(tm); });
+  $$("[data-teamtitle]").forEach(el => { const tm = teamById(el.dataset.teamtitle); if (tm) el.textContent = teamLabel(tm); });
+  const sel = $("#leaderTeamSel");
+  if (sel) sel.innerHTML = `<option value="">${t("chooseTeam")}</option>` + S.teams.map((tm, i) => `<option value="${tm.id}" ${S.leader.runsTeam===tm.id?"selected":""}>${esc(teamLabel(tm, i))}</option>`).join("");
+  if (S.showErrors && S.step === "form") showErrors(validate());
+}
+
+/* =====================================================================
+   DIALOGE
+   ===================================================================== */
+function openDialog(title, html){
+  const d = $("#dlg");
+  d.innerHTML = `<div class="dlg-h"><h2 id="dlg-title">${title}</h2><button data-act="closeDlg">${t("close")}</button></div><div class="dlg-b">${html}</div>`;
+  if (!d.open) d.showModal();
+  d.scrollTop = 0;
+}
+function catsTable(){
+  return `<div class="tblwrap"><table><thead><tr><th>${t("thNr")}</th><th>${t("thCode")}</th><th>${t("thYears")}</th><th>${t("thTeam")}</th></tr></thead><tbody>
+    ${CATS.map(c => `<tr><td>${c.nr}</td><td><b>${c.code}</b> – ${t("cat_"+c.code)}</td><td>${rangeOf(c.k)}</td><td>${c.grp}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function openHelp(){
+  const html = HELP[L].map(([title, body], i) => {
+    const b = body === "@CATS" ? catsTable() : body === "@TEAMRULES" ? `<ul>${t("teamRules").map(x => `<li>${x}</li>`).join("")}</ul>` : body;
+    return `<details ${i < 1 ? "open" : ""}><summary>${title}</summary><div>${b}</div></details>`;
+  }).join("") + `<details><summary>${t("privacyTitle")}</summary><div>${PRIVACY[L]}</div></details>`;
+  openDialog(t("helpTitle"), html);
+}
+const openPrivacy = () => openDialog(t("privacyTitle"), PRIVACY[L]);
+
+/* =====================================================================
+   AKTIONEN
+   ===================================================================== */
+function splitTeam(tm){
+  const li = leaderIn(tm), n = tm.runners.length + (li ? 1 : 0), k = Math.ceil(n / CONFIG.teamMax);
+  const sizes = Array.from({length: k}, (_, i) => Math.floor(n / k) + (i < n % k ? 1 : 0));
+  const ord = {JUG:0, FRAU:1, MAN:2};
+  const g = o => { const c = catOf(o.sex, o.year); return c ? ord[c.grp] : 3; };
+  const lg = li ? g(S.leader) : null;
+  const rs = tm.runners.slice().sort((a, b) => {
+    const ga = g(a), gb = g(b);
+    if (lg !== null && ga !== gb){ if (ga === lg) return -1; if (gb === lg) return 1; }
+    return ga - gb;
+  });
+  const chunks = []; let idx = 0;
+  sizes.forEach((s, i) => { const take = s - (i === 0 && li ? 1 : 0); chunks.push(rs.slice(idx, idx + take)); idx += take; });
+  tm.runners = chunks[0];
+  const base = teamLabel(tm), pos = S.teams.indexOf(tm);
+  chunks.slice(1).forEach((c, i) => S.teams.splice(pos + 1 + i, 0, {id: uid(), name: `${base} ${i + 2}`, runners: c}));
+  render();
+  document.getElementById("team-" + tm.id)?.scrollIntoView({behavior:"smooth", block:"start"});
+}
+function goNext(){
+  S.showErrors = true;
+  const E = validate();
+  if (Object.keys(E).length){
+    refresh();
+    const first = $(".fld.invalid, .status.st-err");
+    if (first){ first.scrollIntoView({behavior:"smooth", block:"center"}); const inp = first.querySelector("input,select"); if (inp) setTimeout(() => inp.focus({preventScroll:true}), 300); }
+    return;
+  }
+  if (!S.appId) S.appId = newId();
+  S.step = "review"; S.consentError = false; S.submitError = "";
+  render(); scrollTo({top:0, behavior:"smooth"});
+}
+function buildPayload(){
+  const clean = o => ({first:o.first.trim(), last:o.last.trim(), sex:o.sex, year:+o.year, email:o.email.trim(), phone:o.phone.trim(), club:o.club.trim()});
+  const contact = clean(S.mode === "single" ? S.single : S.leader);
+  const runners = allRunners().map(r => Object.assign(clean(r), {team: S.mode === "team" ? r.team.trim() : "", isLeader: !!r.isLeader, cat: (catOf(r.sex, r.year) || {}).code}));
+  return {v:1, id:S.appId, lang:L, type:S.mode, contact, leaderRuns: S.mode === "team" ? !!S.leader.runs : true,
+    runners, teams: S.mode === "team" ? S.teams.map((tm, i) => ({name: teamLabel(tm, i).trim(), n: evalTeam(tm).n, teamCat: evalTeam(tm).teamCat})) : [],
+    total: reviewInner().total, clientTime: new Date().toISOString(), hp: ($("#hp_website") || {}).value || ""};
+}
+async function submit(){
+  if (!S.consentTerms || !S.consentPrivacy){ S.consentError = true; render(); $("#errsum")?.scrollIntoView({block:"center"}); return; }
+  const payload = buildPayload();
+  const summary = reviewInner().html;
+  const finish = (demo) => {
+    const res = {id: payload.id, email: payload.contact.email, summary, demo};
+    freshState(); S.result = res; S.step = "done"; render(); scrollTo({top:0});
+  };
+  if (!CONFIG.endpoint){ finish(JSON.stringify(payload, null, 2)); return; }
+  S.submitting = true; S.submitError = ""; render();
+  try{
+    const res = await fetch(CONFIG.endpoint, {method:"POST", body: JSON.stringify(payload), redirect:"follow"});
+    const j = await res.json();
+    if (!j.ok) throw Object.assign(new Error(j.error || "server"), {code: j.error});
+    finish(null);
+  }catch(e){
+    S.submitting = false;
+    S.submitError = e.code === "closed" ? t("srvErr_closed") : e.code === "invalid" ? t("srvErr_invalid") : t("submitErr");
+    render(); $(".banner.late[role=alert]")?.scrollIntoView({block:"center"});
+  }
+}
+
+document.addEventListener("click", ev => {
+  const a = ev.target.closest("[data-act]"); if (!a) return;
+  const act = a.dataset.act, tm = a.dataset.t ? teamById(a.dataset.t) : null;
+  if (a.tagName === "A") ev.preventDefault();
+  switch (act){
+    case "lang": L = a.dataset.v; { const u = new URL(location); u.searchParams.set("lang", L); history.replaceState(null, "", u); } render(); if ($("#dlg").open) $("#dlg").close(); break;
+    case "help": openHelp(); break;
+    case "privacy": openPrivacy(); break;
+    case "closeDlg": $("#dlg").close(); break;
+    case "mode": S.mode = a.dataset.v; S.step = "form"; S.showErrors = false; render(); scrollTo({top:0}); break;
+    case "back": S.step = "mode"; render(); break;
+    case "next": goNext(); break;
+    case "edit": S.step = "form"; S.submitError = ""; render(); scrollTo({top:0}); break;
+    case "submit": submit(); break;
+    case "addRunner": tm.runners.push(newRunner()); render(); { const rs = $$(`#team-${tm.id} .runner`); rs[rs.length-1]?.querySelector("input")?.focus(); } break;
+    case "rmRunner": tm.runners = tm.runners.filter(r => r.id !== a.dataset.r); render(); break;
+    case "addTeam": { const nt = {id: uid(), name:"", runners:[newRunner(), newRunner(), newRunner()]}; S.teams.push(nt); render(); document.getElementById("team-" + nt.id)?.scrollIntoView({behavior:"smooth"}); document.querySelector(`#team-${nt.id} input`)?.focus({preventScroll:true}); } break;
+    case "rmTeam": S.teams = S.teams.filter(x => x !== tm); if (S.leader.runsTeam === tm.id) S.leader.runsTeam = ""; render(); break;
+    case "split": splitTeam(tm); break;
+    case "leaderEmail": { const r = tm.runners.find(x => x.id === a.dataset.r); r.email = S.leader.email.trim(); const inp = document.querySelector(`[data-k="t.${tm.id}.r.${r.id}.email"]`); if (inp) inp.value = r.email; refresh(); } break;
+    case "print": print(); break;
+    case "new": freshState(); render(); scrollTo({top:0}); break;
+  }
+});
+function onInput(ev){
+  const el = ev.target; const path = el.dataset && el.dataset.k; if (!path) return;
+  if (path === "consentTerms" || path === "consentPrivacy"){ S[path] = el.checked; if (S.consentTerms && S.consentPrivacy && S.consentError){ S.consentError = false; $("#errsum").textContent = ""; } return; }
+  const [o, k] = objOf(path); if (!o) return;
+  if (el.type === "checkbox") o[k] = el.checked;
+  else if (el.type === "radio"){ if (el.checked) o[k] = el.value; }
+  else o[k] = k === "year" ? el.value.replace(/\D/g, "").slice(0, 4) : el.value;
+  if (k === "year" && el.value !== o[k]) el.value = o[k];
+  if (path === "leader.runs" && o[k] && !S.leader.runsTeam && S.teams.length === 1) S.leader.runsTeam = S.teams[0].id;
+  if (el.hasAttribute("data-rerender")) render(); else refresh();
+}
+document.addEventListener("input", onInput);
+document.addEventListener("change", ev => { if (ev.target.type === "radio" || ev.target.type === "checkbox" || ev.target.tagName === "SELECT") onInput(ev); });
+// Warnung beim Verlassen mit ungesendeten Daten
+addEventListener("beforeunload", ev => { if (S.step === "form" || S.step === "review") { ev.preventDefault(); ev.returnValue = ""; } });
+
+render();
+</script>
+</body>
+</html>
