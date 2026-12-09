@@ -582,6 +582,7 @@ function t(k, v){
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ");
 const NAME_RE = /^[\p{L}][\p{L}\p{M}' .\-’]*$/u;
+const URL_RE = /www|https?|:\/\/|@|\p{L}\.\p{L}{2,}/iu;  // keine Web-Adressen in Namen
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const validPhone = s => /^[+0-9 ()\/.\-]{7,25}$/.test(s) && (s.match(/\d/g) || []).length >= 9;
 // ?testnow=2027-01-15 simuliert ein Datum (nur Anzeige; der Server prüft selbst)
@@ -663,7 +664,7 @@ const feeOf = r => (isAdult(catOf(r.sex, r.year)) ? CONFIG.feeAdult : CONFIG.fee
 function validate(){
   const E = {};
   const chk = (p, o, phoneReq) => {
-    ["first","last"].forEach(k => { const v = o[k].trim(); if (!v) E[p+"."+k] = "e_req"; else if (!NAME_RE.test(v)) E[p+"."+k] = "e_name"; });
+    ["first","last"].forEach(k => { const v = o[k].trim(); if (!v) E[p+"."+k] = "e_req"; else if (!NAME_RE.test(v) || URL_RE.test(v)) E[p+"."+k] = "e_name"; });
     if (!o.sex) E[p+".sex"] = "e_req";
     const y = String(o.year).trim();
     if (!y) E[p+".year"] = "e_req"; else if (!/^\d{4}$/.test(y) || +y < CONFIG.yearMin || +y > CONFIG.yearMax) E[p+".year"] = "e_year";
@@ -680,7 +681,7 @@ function validate(){
   if (S.leader.runs && S.leader.first && S.leader.last && S.leader.year) seen[key(S.leader)] = 1;
   S.teams.forEach(tm => {
     const p = "t." + tm.id, nm = norm(tm.name);
-    if (!nm) E[p+".name"] = "e_req"; else if (names[nm]) E[p+".name"] = "e_teamname_dup"; else names[nm] = 1;
+    if (!nm) E[p+".name"] = "e_req"; else if (URL_RE.test(tm.name)) E[p+".name"] = "e_name"; else if (names[nm]) E[p+".name"] = "e_teamname_dup"; else names[nm] = 1;
     tm.runners.forEach(r => {
       chk(p+".r."+r.id, r, false);
       if (r.first.trim() && r.last.trim() && r.year){ const k = key(r); if (seen[k]) E[p+".r."+r.id+".first"] = "e_dup_runner"; else seen[k] = 1; }
